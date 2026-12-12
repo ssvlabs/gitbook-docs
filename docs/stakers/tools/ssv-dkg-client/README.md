@@ -20,6 +20,15 @@ SSV DKG uses [drand's DKG protocol](https://drand.love/docs/cryptography/#setup-
 - **Docker:** Use `ssvlabs/ssv-dkg:latest` from the [Docker Hub](https://hub.docker.com/r/ssvlabs/ssv-dkg/tags)
 - **Build from source:** Build from the [ssv-dkg GitHub repository](https://github.com/ssvlabs/ssv-dkg/)
 
+| Network | Version | Docker image |
+| --- | --- | --- |
+| Mainnet, and Hoodi before the SSV Glamsterdam fork | `v3.1.1` | `ssvlabs/ssv-dkg:latest` |
+| Hoodi from the SSV Glamsterdam fork | `v4.0.0-hoodi.0` | `ssvlabs/ssv-dkg:v4.0.0-hoodi.0` |
+
+:::warning Hoodi: upgrade for the SSV Glamsterdam fork
+From December 15, 2026, DKG ceremonies for Hoodi require `ssv-dkg` `v4.0.0-hoodi.0`. The initiator and every operator in the ceremony must run the same version. Mainnet stays on `v3.1.1`. See [Key shares after the SSV Glamsterdam fork](/developers/glamsterdam-key-shares).
+:::
+
 ## Documentation flow
 
 Use the pages in this order:
@@ -43,9 +52,9 @@ If you are an operator enabling DKG, see [Enabling DKG](/operators/operator-node
 5. Operators start the DKG process and send signed deal bundles back to the initiator.
 6. The initiator combines the deal bundles and sends them back to the operators.
 7. Operators complete the DKG process and each operator ends with a share of the shared key.
-8. Each operator signs the deposit root with its share, encrypts the share, and sends the result to the initiator.
+8. Each operator signs the deposit root with its share, encrypts the share, and sends the result to the initiator. With `v4.0.0-hoodi.0`, each operator also signs a proof of possession of its share.
 9. The initiator prepares the deposit data and saves it as JSON.
-10. The initiator writes `keyshares.json` and `deposit_data.json` files.
+10. The initiator writes `keyshares.json` and `deposit_data.json` files. With `v4.0.0-hoodi.0`, the initiator verifies the result before writing it.
 11. After deposit and SSV registration, operators perform validator duties using their shares.
 
 ***

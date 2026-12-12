@@ -22,6 +22,8 @@ On the [Clusters page](https://app.ssv.network/clusters), select the active clus
 
 Generate validator key shares with SSV-Keys CLI or another supported method. If needed, follow [Split Keys](/stakers/validator-onboarding/split-keys).
 
+On Hoodi, the key shares format changes with the SSV Glamsterdam fork on December 15, 2026. See [Key shares after the SSV Glamsterdam fork](/developers/glamsterdam-key-shares).
+
 ![add-validator-to-cluster](/img/add-validator-to-cluster-6.avif)
 
 <details>
@@ -55,6 +57,8 @@ Upload the generated `keyshares-[DATE]-[TIME].json` file.
 If the upload succeeds, click **Next**.
 
 If you get an error such as `Keyshares are invalid`, the most common cause is an incorrect nonce. Generate the key shares again and follow [Split Keys](/stakers/validator-onboarding/split-keys).
+
+On Hoodi from the SSV Glamsterdam fork, key shares generated with earlier tool versions can no longer be registered either. Generate them again with the [Hoodi versions of the tools](/developers/glamsterdam-key-shares#which-version-to-use).
 
 ![Distribute a validator](/img/distributing-a-val-10.png)
 

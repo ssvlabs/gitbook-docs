@@ -27,11 +27,22 @@ To install the SDK, run:
 npm i @ssv-labs/ssv-sdk
 ```
 
+For Hoodi from the SSV Glamsterdam fork, install the `hoodi` pre-release instead:
+
+```bash
+# Hoodi from the SSV Glamsterdam fork
+npm i @ssv-labs/ssv-sdk@hoodi
+```
+
+`2.0.0-hoodi.0` creates and registers key shares for Hoodi only. Use `1.1.0` for mainnet.
+
 ## Initialization
 
 The SDK requires a `publicClient` configured with a supported chain (`mainnet` or `hoodi`). A `walletClient` is optional and is only needed for write operations. You can use [`viem`](https://www.npmjs.com/package/viem) to create both clients, whether you want a read-only setup or a read/write setup.
 
 If needed, you can attach a wallet later with `sdk.connectWallet(walletClient)`.
+
+On Hoodi, the key shares format changes with the SSV Glamsterdam fork on December 15, 2026. See [Key shares after the SSV Glamsterdam fork](/developers/glamsterdam-key-shares).
 
 ```typescript
 import { SSVSDK, chains } from '@ssv-labs/ssv-sdk'

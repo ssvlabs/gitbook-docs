@@ -46,7 +46,7 @@ With the [introduction of ETH payments](https://ssv.network/blog/introduction-to
 | ------------- | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | publicKey     | bytes                      | The validator’s public key.                                                                                                                                                                                                                                                                                                                                          |
 | operatorIds   | unit64\[]                  | List of cluster operators Ids.                                                                                                                                                                                                                                                                                                                                       |
-| sharesData    | bytes                      | String of keyshares - obtained by splitting the validator key using the [SSV SDK](/developers/examples/generate-and-validate-keyshares) or [SSV Keys CLI](/stakers/tools/ssv-keys-cli) tool.                                                                                                                                                                                                                                           |
+| sharesData    | bytes                      | String of keyshares - obtained by splitting the validator key using the [SSV SDK](/developers/examples/generate-and-validate-keyshares) or [SSV Keys CLI](/stakers/tools/ssv-keys-cli) tool. On Hoodi from the [SSV Glamsterdam fork](/developers/glamsterdam-key-shares), the value must use the [layout with proofs of possession](/developers/security/keyshares-structure). The contract does not check the layout: a transaction with the wrong one succeeds on-chain, the operators ignore it, and the owner nonce is used up. |
 | cluster       | tuple\[]                   | Object containing the latest cluster snapshot data - obtained using the [SSV Subgraph](/developers/api/subgraph-examples#cluster-snapshot) |
 Events:
 
@@ -66,7 +66,7 @@ With the [introduction of ETH payments](https://ssv.network/blog/introduction-to
 | ------------- | -------------------------- | --------------------------------------------------------------- |
 | publicKeys    | bytes\[]                   | An array of validators’ public keys.                                                |
 | operatorIds   | unit64\[]                  | List of cluster operators Ids.                           |
-| sharesData    | bytes\[]                   | An array of strings of keyshares - obtained by splitting the validator key using the [SSV SDK](/developers/examples/generate-and-validate-keyshares) or [SSV Keys CLI](/stakers/tools/ssv-keys-cli) tool. Each element in this array must relate to a public key in the `publicKeys` array.                    |
+| sharesData    | bytes\[]                   | An array of strings of keyshares - obtained by splitting the validator key using the [SSV SDK](/developers/examples/generate-and-validate-keyshares) or [SSV Keys CLI](/stakers/tools/ssv-keys-cli) tool. Each element in this array must relate to a public key in the `publicKeys` array. On Hoodi from the [SSV Glamsterdam fork](/developers/glamsterdam-key-shares), each element must use the [layout with proofs of possession](/developers/security/keyshares-structure). The contract does not check the layout: a transaction with the wrong one succeeds on-chain, the operators ignore it, and the owner nonce is used up. |
 | cluster       | tuple\[]                   | Object containing the latest cluster snapshot data - obtained using the [SSV Subgraph](/developers/api/subgraph-examples#cluster-snapshot) |
 Events:
 
@@ -77,10 +77,12 @@ The function emits as many `ValidatorAdded` events, as is the length of the prov
 
 Please note: the number of validators that can be registered with the`bulkRegisterValidator` function is limited by the total transaction size. This depends both on the number of total public keys, as well as the number of operators in the chosen cluster, as follows:
 
-* 80 validator keyshares for a cluster of 4 operators
-* 40 validator keyshares for a cluster of 7 operators
-* 30 validator keyshares for a cluster of 10 operators
-* 20 validator keyshares for a cluster of 13 operators
+| Cluster size | Validator keyshares per transaction (current) | Validator keyshares per transaction (Hoodi from the [SSV Glamsterdam fork](/developers/glamsterdam-key-shares)) |
+| --- | --- | --- |
+| 4 operators | 80 | 65 |
+| 7 operators | 40 | 40 |
+| 10 operators | 30 | 28 |
+| 13 operators | 20 | 20 |
 
 ---
 

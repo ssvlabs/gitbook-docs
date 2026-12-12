@@ -49,7 +49,7 @@ The config options below are used by `init`, and are also reused by `generate-re
 | `withdrawAddress` | address | Withdrawal address used to build Beacon Chain withdrawal credentials. |
 | `compounding` | bool | If `true`, use `0x02` compounding 0x02 withdrawal credentials. If `false`, use `0x01` ETH1 withdrawal credentials. |
 | `amount` | uint64 | Deposit amount in Gwei. |
-| `network` | string | Network name: `mainnet`, `hoodi`, or `sepolia`. |
+| `network` | string | Network name: `mainnet`, `hoodi`, or `sepolia`. The default is `mainnet`. `v4.0.0-hoodi.0` accepts only `hoodi` and refuses `mainnet`, so always set `network: hoodi` with that version. |
 | `outputPath` | string | Local output directory. |
 | `logLevel` | string | Log level. |
 | `logFormat` | string | Log format. |
@@ -113,7 +113,7 @@ tlsInsecure: true
 | `--withdrawAddress` | address | Withdrawal address used to build Beacon Chain withdrawal credentials. |
 | `--compounding` | bool | Use `0x02` compounding withdrawal credentials instead of `0x01`. |
 | `--amount` | uint64 | Deposit amount in Gwei. |
-| `--network` | string | Network name. |
+| `--network` | string | Network name. The default is `mainnet`. `v4.0.0-hoodi.0` accepts only `hoodi` and refuses `mainnet`, so always set `--network hoodi` with that version. |
 | `--tlsInsecure` | bool | Skip TLS certificate verification. |
 | `--clientCACertPath` | string[] | Local path(s) to CA certificates when `tlsInsecure` is `false`. |
 | `--outputPath` | string | Local output directory. |
@@ -142,7 +142,7 @@ docker run --rm -v {{HOST_PATH}}:/ssv-dkg/data/ -it "ssvlabs/ssv-dkg:{{DKG_VERSI
 `}
   variables={{
     HOST_PATH: '${PWD}',
-    DKG_VERSION: 'latest',
+    DKG_VERSION: 'v4.0.0-hoodi.0',
     OWNER_ADDRESS: '0x...',
     OWNER_NONCE: '0',
     WITHDRAWAL_ADDRESS: '0x...',
@@ -152,6 +152,8 @@ docker run --rm -v {{HOST_PATH}}:/ssv-dkg/data/ -it "ssvlabs/ssv-dkg:{{DKG_VERSI
     NETWORK: 'hoodi',
   }}
 />
+
+This example uses the Hoodi version `v4.0.0-hoodi.0`. For mainnet, use `v3.1.1` (`latest`) with `--network mainnet`.
 
 </TabItem>
 </Tabs>
@@ -175,6 +177,10 @@ Additional inputs:
 | `proofsString` / `--proofsString` | string | Stringified proof content. |
 
 Use exactly one of `proofsFilePath` or `proofsString`.
+
+:::info Owner signatures with `v4.0.0-hoodi.0`
+With `v4.0.0-hoodi.0`, the resign and reshare messages also include the network chain ID and the SSV contract address. Messages and signatures created with `v3.1.1` are not valid for `v4.0.0-hoodi.0`: generate the message with `v4.0.0-hoodi.0` and sign it again. `proofs.json` files from earlier ceremonies remain valid input.
+:::
 
 ### `resign`
 

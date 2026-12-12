@@ -10,7 +10,13 @@ import TabItem from '@theme/TabItem';
 
 The `SSV Keys CLI` tool is a command-line interface that splits a validator key to a predefined threshold of shares.
 
+:::warning Hoodi: new key shares format from December 15, 2026
+From the SSV Glamsterdam fork on Hoodi, SSV nodes accept only key shares that carry a proof of possession. Key shares generated with earlier tool versions can no longer be registered on Hoodi. Mainnet is not affected. See [Key shares after the SSV Glamsterdam fork](/developers/glamsterdam-key-shares) for the versions to use.
+:::
+
 ### Installation Methods
+
+The latest release, `v2.0.0`, is the version for mainnet. For Hoodi from the SSV Glamsterdam fork, use the [`v3.0.0-hoodi.0` pre-release](https://github.com/ssvlabs/ssv-keys/releases/tag/v3.0.0-hoodi.0) instead, with either method below. With the pnpm method, clone it with `--branch=v3.0.0-hoodi.0`.
 
 <Tabs>
   <TabItem value="executable" label="Method 1: Executable">
@@ -64,6 +70,15 @@ Note that if there are missing arguments that the CLI needs, it will ask you for
 | `--owner-address (-oa)` | string | The cluster owner address (in the SSV contract) |
 | `--owner-nonce (-on)` | int | The validator registration nonce of the account (owner address) within the SSV contract (increments after each validator registration), obtained using the [SSV Subgraph](/developers/api/subgraph-examples#cluster-snapshot). |
 | `--output-folder (-of)` | string | Target folder path to output the key shares file |
+| `--network (-nw)` | string | `v3.0.0-hoodi.0` only. The network to create the key shares file for: `hoodi`. Required, no default. Write it as `--network=hoodi`. Mainnet is refused by this version. |
+
+With `v3.0.0-hoodi.0`, a key shares file is valid only for the selected network, owner address and owner nonce. When a folder is provided, the keystore files are processed in path order and the n-th file (counting from 0) uses the owner nonce plus n.
+
+`v3.0.0-hoodi.0` also checks its inputs more strictly than `v2.0.0`:
+- Write each argument as `--name=value` or `-short=value`, as in the examples below. A shortened form of `--network` is refused.
+- Operator IDs must be positive whole numbers, with no duplicates.
+- If an input is refused, no key shares file is written and the command exits with an error.
+- An existing key shares file is never replaced.
 
 ## Examples
 
@@ -105,11 +120,32 @@ pnpm run cli shares \
 ```
 
   </TabItem>
+  <TabItem value="hoodi" label="Hoodi (v3.0.0-hoodi.0)">
+
+Use `v3.0.0-hoodi.0` and add `--network=hoodi`:
+
+```bash
+./ssv-keys-mac \
+--network=hoodi \
+--keystore=<KEYSTORE_FILE_FILE> \
+--password=<FILE_PASSWORD> \
+--operator-ids=<OPERATOR1_ID,OPERATOR2_ID,OPERATOR3_ID,OPERATOR4_ID> \
+--operator-keys=<OPERATOR1_KEY,OPERATOR2_KEY,OPERATOR3_KEY,OPERATOR4_KEY> \
+--owner-address=<CLUSTER_OWNER_ADDRESS> \
+--owner-nonce=<OWNER_REGISTRATION_NONCE> \
+--output-folder=<TARGET_FILE_PATH> 
+```
+
+  </TabItem>
 </Tabs>
 
 #### Output
 
 A json file will be generated with the shares and the transaction payload required for validator registration.
+
+:::info Hoodi from the SSV Glamsterdam fork
+The examples below show the current format (`v1.1.0`). Files created with `v3.0.0-hoodi.0` have version `v2.0.0`: each item's `data` also includes `chainId` and `contractAddress`, and `sharesData` is longer because it carries one proof of possession per operator. See [Keyshares File Structure](/developers/security/keyshares-structure).
+:::
 
 :::warning
 It is important to notice that this format is a breaking change with respect to previous versions of `ssv-keys` as it contains an array (`"shares"`) of shares data, where each single item represents one validator key, its related keyshares, and the payload necessary for the on-chain transaction.
@@ -193,6 +229,23 @@ pnpm run cli shares \
 --password=<FILE_PASSWORD> \
 --operator-ids=<OPERATOR1_ID,OPERATOR2_ID, OPERATOR3_ID, OPERATOR4_ID> \
 --operator-keys=<OPERATOR1_KEY, OPERATOR2_KEY, OPERATOR3_KEY, OPERATOR4_KEY> \
+--owner-address=<OWNER_ADDRESS> \
+--owner-nonce=<OWNER_REGISTRATION_NONCE> \
+--output-folder=<TARGET_FILE_PATH> 
+```
+
+  </TabItem>
+  <TabItem value="hoodi" label="Hoodi (v3.0.0-hoodi.0)">
+
+Use `v3.0.0-hoodi.0` and add `--network=hoodi`:
+
+```bash
+./ssv-keys-mac \
+--network=hoodi \
+--keystore=<PATH_TO_MULTIPLE_KEYSTORE_FILES> \
+--password=<FILE_PASSWORD> \
+--operator-ids=<OPERATOR1_ID,OPERATOR2_ID,OPERATOR3_ID,OPERATOR4_ID> \
+--operator-keys=<OPERATOR1_KEY,OPERATOR2_KEY,OPERATOR3_KEY,OPERATOR4_KEY> \
 --owner-address=<OWNER_ADDRESS> \
 --owner-nonce=<OWNER_REGISTRATION_NONCE> \
 --output-folder=<TARGET_FILE_PATH> 

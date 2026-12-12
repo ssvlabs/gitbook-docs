@@ -29,7 +29,7 @@ Treat `CEREMONY_FAILED` as the stable generic ceremony failure code.
 - operator endpoints match the operator RSA public keys in your operators info file
 - the same operator set passes `ssv-dkg ping`
 - `ping` uses the same operators info file you plan to use for the ceremony
-- all operators are on a current `ssv-dkg` version
+- all operators are on a current `ssv-dkg` version, the same as the initiator: `v4.0.0-hoodi.0` for Hoodi from the SSV Glamsterdam fork, `v3.1.1` for mainnet
 
 ### Symptom: healthcheck signature validation fails
 
@@ -154,6 +154,39 @@ If a ceremony stalls long enough, the operator may remove the instance and later
 **What to verify next**
 
 - keep only one of those inputs in your YAML file or command
+
+### Symptom: `wrong version: operator runs <version>` or `failed to ssz unmarshal message: probably an upgrade to latest version needed`
+
+**Likely cause**
+
+- the initiator and an operator run different `ssv-dkg` versions, for example `v3.1.1` and `v4.0.0-hoodi.0`
+
+**What to verify next**
+
+- the initiator and every operator in the ceremony run the same version: `v4.0.0-hoodi.0` for Hoodi from the SSV Glamsterdam fork, `v3.1.1` for mainnet
+- see [Key shares after the SSV Glamsterdam fork](/developers/glamsterdam-key-shares)
+
+### Symptom: `network "mainnet" is not supported by this version of ssv-dkg ...`
+
+**Likely cause**
+
+- `v4.0.0-hoodi.0` was run for mainnet, or without setting the network. The default network is still `mainnet`
+
+**What to verify next**
+
+- for Hoodi, set `network: hoodi` in the YAML file or `--network hoodi` on the command line
+- for mainnet, use `v3.1.1` (`latest`)
+
+### Symptom: `message chain ID differs from the node's chain ID`
+
+**Likely cause**
+
+- a resign or reshare message for one network reached a DKG operator whose `ethEndpointURL` points to another network
+
+**What to verify next**
+
+- the network in your config is the network of the operators you selected
+- the operator's `ethEndpointURL` points to a node of the network the operator serves
 
 ## Practical recovery checklist
 

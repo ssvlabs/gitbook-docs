@@ -23,6 +23,7 @@ you can start the DKG node in three steps:
 
 
       - Make sure you're running from `ssv-stack` directory
+      - Make sure the `ssv-dkg` image tag in the compose file matches the version for your network: `latest` (`v3.1.1`) for mainnet, `v4.0.0-hoodi.0` for Hoodi from the SSV Glamsterdam fork. See [Upgrading the DKG node](#upgrading-the-dkg-node)
 3. Go to [**Final Steps**](/operators/operator-node/setup-sidecars/enabling-dkg/final-steps)
 
 ## Manual Configuration
@@ -75,6 +76,8 @@ In the config above, `./data/` refers to the container's shared volume created b
 
 ## Start SSV-DKG Node
 
+The examples below use `ssvlabs/ssv-dkg:latest`, which is `v3.1.1`, the version for mainnet and for Hoodi before the SSV Glamsterdam fork. From the fork on December 15, 2026, Hoodi needs `v4.0.0-hoodi.0`. Each tab shows the Hoodi variant. See [Prerequisites](/operators/operator-node/setup-sidecars/enabling-dkg/prerequisites#version).
+
 <Tabs>
 <TabItem value="docker-compose" label="docker compose">
 To start and manage the DKG tool, we recommend `docker compose`.
@@ -115,6 +118,14 @@ docker compose up
 ```
 - This keeps the terminal attached so you can review logs during startup.
 - If everything looks good, use `docker compose up -d`.
+
+For Hoodi from the SSV Glamsterdam fork, set the image to the Hoodi version and keep the rest of the file unchanged:
+
+```yaml
+services:
+  ssv-dkg:
+    image: ssvlabs/ssv-dkg:v4.0.0-hoodi.0
+```
 </TabItem>
 
 <TabItem value="docker-run" label="docker run">
@@ -137,10 +148,24 @@ You can, of course, change the configuration above to one that suits you better,
 This keeps the terminal attached so you can review logs during startup.
 
 If everything looks good, add `-d` right after `docker run`.
+
+For Hoodi from the SSV Glamsterdam fork, use the Hoodi image:
+
+<InlineEditableCodeBlock
+  language="sh"
+  template={
+  `
+  docker run --restart unless-stopped --name ssv-dkg -p 3030:3030 -v {{PATH_TO_FOLDER_WITH_CONFIG_FILE}}:/ssv-dkg/data -it "ssvlabs/ssv-dkg:v4.0.0-hoodi.0" start-operator --configPath ./data/operator.yaml
+  `
+  }
+  variables={{
+    PATH_TO_FOLDER_WITH_CONFIG_FILE: './path_to_config_file'
+  }}
+/>
 </TabItem>
 
 <TabItem value="build-source" label="Build from source">
-A prerequisite for this is to have `go` version 1.22 installed on the system, and an optional requirement is to have the `make` tool installed as well (alternatively you could run the corresponding command defined in the `Makefile`).
+A prerequisite for this is to have `go` version 1.22 installed on the system (Go 1.27.4 for `v4.0.0-hoodi.0`), and an optional requirement is to have the `make` tool installed as well (alternatively you could run the corresponding command defined in the `Makefile`).
 
 #### Clone repository
 
@@ -148,6 +173,13 @@ Clone the `ssv-dkg` repository in your local machine:
 
 ```bash
 git clone git@github.com:ssvlabs/ssv-dkg.git
+```
+
+For Hoodi from the SSV Glamsterdam fork, check out the Hoodi version before you build:
+
+```bash
+cd ssv-dkg
+git checkout v4.0.0-hoodi.0
 ```
 
 #### Build
@@ -215,6 +247,21 @@ ssv-dkg start-operator --configPath ./operator-config/operator.yaml
 If the `--configPath` parameter is not provided, `ssv-dkg` will be looking for a file named `config.yaml` in `./config/` folder at the same root as the binary (i.e. `./config/config.yaml`)
 </TabItem>
 </Tabs>
+
+## Upgrading the DKG node
+
+To move your DKG node to a new version, for example to `v4.0.0-hoodi.0` for Hoodi at the SSV Glamsterdam fork, pull the new image and restart the node. Keep the same configuration, operator keys and output folder.
+
+- **docker compose**: set the new image tag in your compose file, then run `docker compose pull` and `docker compose up -d`.
+- **docker run**: run `docker pull ssvlabs/ssv-dkg:v4.0.0-hoodi.0`, stop and remove the old container with `docker stop ssv-dkg` and `docker rm ssv-dkg`, then start it again with the new image tag.
+- **SSV Stack**: make sure the `ssv-dkg` image tag in the compose file matches the version for your network, then run `docker compose --profile dkg up -d` from the `ssv-stack` directory.
+- **Build from source**: in your `ssv-dkg` folder, run `git fetch --tags` and `git checkout v4.0.0-hoodi.0`, run `make install` again, and restart the node.
+
+`ethEndpointURL` must point at an Execution node of the network your DKG node serves. Resign and reshare requests now carry a chain ID, and the DKG node checks it against the chain of that Execution node. If they differ, the request fails with `message chain ID differs from the node's chain ID`.
+
+:::info Operators on both networks
+`v4.0.0-hoodi.0` does not serve mainnet ceremonies. If you operate on mainnet and on Hoodi, run two DKG nodes: `v3.1.1` for mainnet and `v4.0.0-hoodi.0` for Hoodi. Give each its own configuration folder, with the operator ID and `ethEndpointURL` of its network.
+:::
 
 ## What's next?
 Once you finish this page, go to [**Final Steps**](/operators/operator-node/setup-sidecars/enabling-dkg/final-steps).

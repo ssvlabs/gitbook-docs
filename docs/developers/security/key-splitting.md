@@ -16,6 +16,8 @@ The whole flow can be described in 4 steps:
 3. Register the key shares to SSV Network via a Smart Contract interaction.
 4. SSV Nodes fetch registration events and start performing duties for a new validator as a cluster.
 
+On Hoodi, the key shares format changes with the SSV Glamsterdam fork on December 15, 2026. See [Key shares after the SSV Glamsterdam fork](/developers/glamsterdam-key-shares).
+
 ### Security
 A couple of important points to understand about the security of the key splitting procedure:
 - [SSV-SDK](https://github.com/ssvlabs/ssv-sdk) defines the logic of key splitting procedure, described in detail in [Code Overview](#code-overview).
@@ -26,12 +28,30 @@ A couple of important points to understand about the security of the key splitti
 - Operator nodes fetch smart contract events and extract encrypted key shares from them. 
 - Each share can only be decrypted by the operator's private key. So although everything is broadcast publicly, it is impossible to reconstruct the full key from events alone.
 - Old keyshares remain valid. Take this into consideration when splitting a key more than once.   
-*Example scenario:* a key split across 4 operators, then split again to 1 old and 3 new operators. If the 3 operators that were left out are malicious, technically they can conspire and reconstruct the key.
+*Example scenario:* a key split across 4 operators, then split again to 1 old and 3 new operators. If the 3 operators that were left out are malicious, technically they can conspire and reconstruct the key.   
+On Hoodi from the SSV Glamsterdam fork, each share is bound to the network, contract, owner, nonce and operator by its proof of possession, and key shares in the earlier layout are no longer accepted for new registrations.
 
 ## Code Overview
+
+:::info SSV SDK 2.0.0-hoodi.0
+This section describes SSV SDK `1.x`, which is used on mainnet. In `2.0.0-hoodi.0`, for Hoodi from the SSV Glamsterdam fork, `buildShares`, `encryptShares`, `getThreshold` and `buildPayload` are removed, and these steps are replaced by a single `createShares` call:
+
+```ts
+import { createShares } from '@ssv-labs/ssv-sdk/keys'
+
+const item = await createShares({
+  validatorSecretKey,
+  operators, // [{ id, operatorKey }]
+  ownerAddress,
+  nonce,
+  network: 'hoodi',
+})
+```
+:::
+
 Before diving into code details, here is a short description of processes that are happening during key splitting:
 
-SSV-SDK reads an Ethereum validator keystore ([EIP-2335](https://eips.ethereum.org/EIPS/eip-2335)), decrypts it in RAM using the password. The validator private key is then split into shares using Shamir Secret Sharing, each share is then encrypted with the corresponding operator’s public key, and finally a JSON payload is built, all of this happening on the local machine. The payload (written to `keyshares-*.json`) is ready for on‑chain registration.
+SSV-SDK reads an Ethereum validator keystore ([EIP-2335](https://eips.ethereum.org/EIPS/eip-2335)), decrypts it in RAM using the password. The validator private key is then split into shares using Shamir Secret Sharing, each share is then encrypted with the corresponding operator’s public key, and finally a JSON payload is built, all of this happening on the local machine. The payload (written to `keyshares-*.json`) is ready for on‑chain registration. On Hoodi from the SSV Glamsterdam fork, each share key also signs a proof of possession before the payload is built.
 
 The [SSV-SDK](https://github.com/ssvlabs/ssv-sdk) is a TypeScript library that helps developers build on SSV Network. [`ssv-keys`](https://github.com/ssvlabs/ssv-sdk/tree/main/src/libs/ssv-keys) is the SSV-SDK library responsible for generating key shares. It relies mostly on the well-known and trusted [`bls-eth-wasm`](https://www.npmjs.com/package/bls-eth-wasm) library.
 
@@ -166,7 +186,7 @@ toSignatureData: IKeySharesToSignatureData,
 
 
 ### SSV Keys CLI
-SSV Keys CLI is a key-splitting tool built in TypeScript. It uses only classes and methods defined in the SSV-SDK. The SSV-SDK functions used by SSV Keys CLI are the same ones explained above: `extractKeys`, `buildShares`, and `buildPayload`.
+SSV Keys CLI is a key-splitting tool built in TypeScript. It uses only classes and methods defined in the SSV-SDK. The SSV-SDK functions used by SSV Keys CLI are the same ones explained above: `extractKeys`, `buildShares`, and `buildPayload`. This describes SSV Keys CLI `v2.0.0`, which is used on mainnet; the Hoodi version `v3.0.0-hoodi.0` creates key shares with proofs of possession.
 ```typescript
 private async processFile(
   keystoreFilePath: string,

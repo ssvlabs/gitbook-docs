@@ -51,6 +51,33 @@ Example output:
 ]
 ```
 
+:::info SSV SDK 2.0.0-hoodi.0
+In `2.0.0-hoodi.0`, for Hoodi from the [SSV Glamsterdam fork](/developers/glamsterdam-key-shares), the arguments are the same, and:
+- The network and the SSV contract come from the SDK instance. Mainnet is refused.
+- `sharesData` uses the layout with [proofs of possession](/developers/security/keyshares-structure).
+- Keystore `i` is signed for `nonce + i`.
+- If one keystore fails, the whole call fails and no payloads are returned.
+- Each payload also carries `registration`, with the owner, nonce, chain ID and contract it was signed for.
+
+Example output with `2.0.0-hoodi.0`:
+
+```typescript
+[
+  {
+    publicKey: '0x85de8923674d90f4fa8add44b2dcb0d0332f83b363249ac49a0d09764909dfbf3701bdcd3c5a5ed7791479cbe12884c1',
+    operatorIds: [5, 8, 9, 10],
+    sharesData: '0x8ad906de9eb4dd857c9d3fc9fda8e40a...',
+    registration: {
+      ownerAddress: '0xA4831B989972605A62141a667578d742927Cbef9',
+      ownerNonce: 24,
+      chainId: 560048,
+      contractAddress: '0x58410Bef803ECd7E63B23664C586A6DB72DAf59c'
+    }
+  }
+]
+```
+:::
+
 ### `validateKeysharesJSON()`
 
 Validates a keyshares JSON payload against an account and operator definitions.
@@ -82,6 +109,8 @@ Example output:
 [KeySharesItem, KeySharesItem]
 ```
 
+In `2.0.0-hoodi.0`, the arguments are the same. The function reads `v1.1.0`, `v1.2.0` and `v2.0.0` keyshares files. For items with proofs of possession, every proof is verified when the file is read, and the owner recorded in the item must be `account`.
+
 ### `validateSharesPreRegistration()`
 
 Checks keyshares before registration and returns the available, registered, and incorrect entries.
@@ -111,6 +140,10 @@ Example output:
   incorrect: []
 }
 ```
+
+In `2.0.0-hoodi.0`, key shares with proofs of possession are fully verified against the owner and the network of the SDK instance, and the result has two more categories:
+- `notRegistrable` - Key shares in the current layout, which cannot be registered on Hoodi from the [SSV Glamsterdam fork](/developers/glamsterdam-key-shares). Each entry is `{ item, reason }`. Use SSV SDK `1.1.0` to register them before the fork, or on mainnet.
+- `unverified` - Payloads with proofs of possession but without the `registration` field that `generateKeyShares` adds. Their layout is checked, but their proofs and owner nonce cannot be checked. They are also listed in `available`.
 
 ### `validateEvent()`
 
