@@ -38,3 +38,14 @@ To participate successfully in DKG ceremonies initiated by Stakers, prepare the 
 :::warning
 You **must use the same private and public keys** as your SSV Operator when running `ssv-dkg`. Using a different key will prevent the DKG ceremony from completing successfully.
 :::
+
+## Version
+
+The initiator and every operator in a ceremony must run the same `ssv-dkg` version.
+
+| Network | `ssv-dkg` version |
+| --- | --- |
+| Mainnet, and Hoodi before the SSV Glamsterdam fork | `v3.1.1` (`ssvlabs/ssv-dkg:latest`) |
+| Hoodi from the SSV Glamsterdam fork (December 15, 2026) | `v4.0.0-hoodi.0` (`ssvlabs/ssv-dkg:v4.0.0-hoodi.0`) |
+
+See [Key shares after the SSV Glamsterdam fork](/developers/glamsterdam-key-shares) for details.

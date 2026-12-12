@@ -12,13 +12,15 @@ This page shows how to programmatically register a validator on SSV Network with
 
 Before using this example, make sure you have:
 
-- [Valid keyshares](/developers/examples/generate-and-validate-keyshares) for the validator
+- [Valid keyshares](/developers/examples/generate-and-validate-keyshares) for the validator. On Hoodi from the [SSV Glamsterdam fork](/developers/glamsterdam-key-shares), these must be generated with SSV SDK `2.0.0-hoodi.0` or later.
 - The amount of ETH to deposit during registration
 - The [SDK initialized](/developers/SSV-SDK/#initialization) with a `walletClient`
 
 ## Register Validator
 
 Use `sdk.clusters.registerValidators` to register a validator and deposit ETH into the cluster as part of the registration transaction.
+
+With SSV SDK `2.0.0-hoodi.0`, the batch is verified before it is sent. If one entry uses the old layout, is malformed, or fails verification, nothing is sent. One transaction holds at most 65, 40, 28 or 20 validators for 4, 7, 10 or 13 operators.
 
 <InlineEditableCodeBlock
   language="typescript"

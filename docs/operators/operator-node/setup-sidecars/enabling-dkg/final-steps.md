@@ -79,3 +79,20 @@ https://api.ssv.network/api/v4/{{NETWORK}}/operators/{{OPERATOR_ID}}
     OPERATOR_INFO: './data/operators_info.json',
   }}
 />
+
+If your DKG node serves Hoodi from the SSV Glamsterdam fork, run `ping` with the Hoodi version instead:
+
+<InlineEditableCodeBlock
+  language="sh"
+  template={
+  `
+  docker run --rm -v {{FOLDER_PATH}}:/ssv-dkg/data/ \  
+    "ssvlabs/ssv-dkg:v4.0.0-hoodi.0" ping \  
+    --operatorsInfoPath {{OPERATOR_INFO}}
+  `
+  }
+  variables={{
+    FOLDER_PATH: '${PWD}',
+    OPERATOR_INFO: './data/operators_info.json',
+  }}
+/>

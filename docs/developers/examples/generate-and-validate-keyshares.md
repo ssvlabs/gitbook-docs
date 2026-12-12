@@ -6,9 +6,13 @@ import InlineEditableCodeBlock from '@site/src/components/InlineEditableCodeBloc
 
 # Generate and Validate Keyshares
 
+:::warning Hoodi: new key shares format from December 15, 2026
+From the SSV Glamsterdam fork on Hoodi, SSV nodes accept only key shares that carry a proof of possession. Key shares generated with earlier tool versions can no longer be registered on Hoodi. Mainnet is not affected. See [Key shares after the SSV Glamsterdam fork](/developers/glamsterdam-key-shares) for the versions to use.
+:::
+
 This part of the [SSV SDK](/developers/SSV-SDK/) lets you generate validator keyshares by splitting validator keys into threshold shares with [Shamir Secret Sharing (SSS)](https://en.wikipedia.org/wiki/Shamir's_Secret_Sharing) and encrypting them with operator public keys.
 
-The resulting shares and signatures are packaged as [`sharesData`](/developers/security/keyshares-structure), which is used during validator registration through the [SSV smart contracts](/developers/smart-contracts/) to distribute keyshares from stakers to operators.
+The resulting shares and signatures are packaged as [`sharesData`](/developers/security/keyshares-structure), which is used during validator registration through the [SSV smart contracts](/developers/smart-contracts/) to distribute keyshares from stakers to operators. On Hoodi from the SSV Glamsterdam fork, `sharesData` also carries a proof of possession for each operator's share.
 
 The SDK can also validate keyshares before registration to help ensure the validator can be registered successfully.
 
@@ -25,6 +29,10 @@ Before using this example, make sure you have:
 Install the SSV SDK and required dependencies:
 
 ```bash
+# Hoodi from the SSV Glamsterdam fork
+npm install @ssv-labs/ssv-sdk@hoodi viem
+
+# Mainnet, and Hoodi before the fork
 npm install @ssv-labs/ssv-sdk viem
 ```
 
@@ -102,6 +110,8 @@ Operator public keys are required to encrypt keyshares. These can be retrieved u
 ## Validate Keyshares
 
 Use `validateSharesPreRegistration` to verify that the generated keyshares and operator IDs are valid before registering the validator.
+
+With SSV SDK `2.0.0-hoodi.0`, the result also includes `notRegistrable`, for key shares in the old layout, and `unverified`, for payloads whose proofs could not be checked. See [`validateSharesPreRegistration()`](/developers/SSV-SDK/module-reference/utils-module#validatesharespreregistration).
 
 <InlineEditableCodeBlock
   language="typescript"

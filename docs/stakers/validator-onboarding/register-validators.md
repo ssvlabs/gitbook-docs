@@ -13,6 +13,10 @@ Before you register validators, make sure you have:
 - the correct `keyshares.json` file
 - your previous validator setup turned off
 
+:::warning Hoodi: new key shares format from December 15, 2026
+From the SSV Glamsterdam fork on Hoodi, SSV nodes accept only key shares that carry a proof of possession. Key shares generated with earlier tool versions can no longer be registered on Hoodi. Mainnet is not affected. See [Key shares after the SSV Glamsterdam fork](/developers/glamsterdam-key-shares) for the versions to use.
+:::
+
 :::danger Slashing warning
 Before you register validators, stop the previous validator setup and wait 2-3 epochs to confirm there are no successful attestations. Registering while another setup is still active can cause slashing.
 :::
@@ -32,6 +36,10 @@ Before you register validators, stop the previous validator setup and wait 2-3 e
 2. Upload your key shares file.
 3. Confirm that the operator IDs match your recorded values.
 4. Check the validator count before you continue.
+
+:::info Web App on Hoodi
+This page does not yet cover how the SSV Web App handles the new key shares format on Hoodi after the SSV Glamsterdam fork. That part of the documentation is incomplete and will be added. See [Key shares after the SSV Glamsterdam fork](/developers/glamsterdam-key-shares).
+:::
 
 The Web App supports up to **80 validators per registration transaction**. If your file includes more than 80 validators, upload the same file again in multiple batches until all validators are registered.
 

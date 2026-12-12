@@ -13,6 +13,12 @@ This is **not** an operator-change flow. It refreshes only the signed metadata p
 
 If you need to move a validator to a different operator set, use [Change Operator Set and Reshare Validator Key Shares](change-operator-set-and-reshare-validator-key-shares).
 
+## Making earlier key shares registrable on Hoodi after the fork
+
+Key shares from a ceremony run before the SSV Glamsterdam fork use the old format and cannot be registered on Hoodi after the fork. You do not need a new ceremony. Follow the steps on this page with `v4.0.0-hoodi.0`, the `proofs.json` of the original ceremony and `network: hoodi`. The owner must sign a new message generated with `v4.0.0-hoodi.0`, because signatures made with `v3.1.1` are not valid for `v4.0.0-hoodi.0`. Every operator of the cluster must run `v4.0.0-hoodi.0`.
+
+See [Key shares after the SSV Glamsterdam fork](/developers/glamsterdam-key-shares) for details.
+
 ## Prerequisites
 - [**Proofs**](ceremony-output-summary#proofs): the relevant `proofs.json`
 - [**Operator Data**](operators-data): the operator information you need for the new ceremony
@@ -74,9 +80,11 @@ docker run --rm -v {{CONFIG_FOLDER_PATH}}:/ssv-dkg/data/ \
   variables={{
     CONFIG_FOLDER_PATH: '${PWD}',
     CONFIG_PATH: './data/config.yaml',
-    DKG_VERSION: 'latest',
+    DKG_VERSION: 'v4.0.0-hoodi.0',
   }}
 />
+
+The commands on this page use the Hoodi version `v4.0.0-hoodi.0`. For mainnet, use `v3.1.1` (`latest`) and set the network to `mainnet`. Generate the message and run `resign` with the same version.
 
 ### 3. Sign the generated message
 
@@ -103,7 +111,7 @@ docker run --rm -v {{CONFIG_FOLDER_PATH}}:/ssv-dkg/data/ \
   variables={{
     CONFIG_FOLDER_PATH: '${PWD}',
     CONFIG_PATH: './data/config.yaml',
-    DKG_VERSION: 'latest',
+    DKG_VERSION: 'v4.0.0-hoodi.0',
     SIGNATURES: '0x...',
   }}
 />

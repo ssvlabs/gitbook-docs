@@ -15,11 +15,15 @@ You can split validator keys in two ways:
 - Store original keystores in cold storage after the split.
 :::
 
+:::warning Hoodi: new key shares format from December 15, 2026
+From the SSV Glamsterdam fork on Hoodi, SSV nodes accept only key shares that carry a proof of possession. Key shares generated with earlier tool versions can no longer be registered on Hoodi. Mainnet is not affected. See [Key shares after the SSV Glamsterdam fork](/developers/glamsterdam-key-shares) for the versions to use.
+:::
+
 ## Split Keys with the CLI
 
 ### Prepare the input folder
 
-1. Download the [SSV-Keys CLI](https://github.com/ssvlabs/ssv-keys/releases) binary for your OS.
+1. Download the [SSV-Keys CLI](https://github.com/ssvlabs/ssv-keys/releases) binary for your OS. For mainnet, use the latest release (`v2.0.0`). For Hoodi from the SSV Glamsterdam fork, use the [`v3.0.0-hoodi.0` pre-release](https://github.com/ssvlabs/ssv-keys/releases/tag/v3.0.0-hoodi.0), which also requires `--network=hoodi`.
 2. Put all validator keystore files you want to process into one input folder, for example `./keystores`.
 3. Make sure every keystore in that batch uses the same password.
 
@@ -31,6 +35,10 @@ You can split validator keys in two ways:
 4. Choose your four operators.
 5. Select **Offline** → **CLI**.
 6. Copy the generated SSV-Keys CLI command.
+
+:::info Web App on Hoodi
+This page does not yet cover how the SSV Web App handles the new key shares format on Hoodi after the SSV Glamsterdam fork. That part of the documentation is incomplete and will be added. See [Key shares after the SSV Glamsterdam fork](/developers/glamsterdam-key-shares).
+:::
 
 ### Run the command offline
 
@@ -66,6 +74,8 @@ Archive the original keystores in offline storage after the split.
 ## Split Keys with the SSV-SDK (Alternative)
 
 If you prefer a programmatic flow, use the [SSV-SDK Quickstart](/developers) or the [SSV-SDK Overview](/developers/SSV-SDK) to generate key shares from keystores.
+
+For mainnet, use SSV SDK `1.1.0` (`npm i @ssv-labs/ssv-sdk`). For Hoodi from the SSV Glamsterdam fork, use `2.0.0-hoodi.0` (`npm i @ssv-labs/ssv-sdk@hoodi`).
 
 The same safety rules apply: keep key handling offline and use a clear password policy.
 

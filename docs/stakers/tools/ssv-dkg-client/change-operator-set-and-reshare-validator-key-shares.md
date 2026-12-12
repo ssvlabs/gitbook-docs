@@ -11,6 +11,10 @@ Use this flow when a validator was created with DKG and you need to move it to a
 
 The command for this is called `reshare`. The reshare flow **creates new key shares for a new operator set** by using the original ceremony proofs and a new DKG ceremony.
 
+:::warning Hoodi from the SSV Glamsterdam fork
+On Hoodi from December 15, 2026, the old and the new operators must all run `ssv-dkg` `v4.0.0-hoodi.0`, and the owner must sign a message generated with that version. Signatures made with `v3.1.1` are not valid for `v4.0.0-hoodi.0`. See [Key shares after the SSV Glamsterdam fork](/developers/glamsterdam-key-shares).
+:::
+
 To prove that the same owner is authorizing the reshare, use the original `proofs.json` file for that validator or validator set.
 
 ## Prerequisites
@@ -88,9 +92,11 @@ docker run --rm -v {{CONFIG_FOLDER_PATH}}:/ssv-dkg/data/ \
   variables={{
     CONFIG_FOLDER_PATH: '${PWD}',
     CONFIG_PATH: './data/config.yaml',
-    DKG_VERSION: 'latest',
+    DKG_VERSION: 'v4.0.0-hoodi.0',
   }}
 />
+
+The commands on this page use the Hoodi version `v4.0.0-hoodi.0`. For mainnet, use `v3.1.1` (`latest`) and set the network to `mainnet`. Generate the message and run `reshare` with the same version.
 
 ### 4. Sign the generated message
 
@@ -117,7 +123,7 @@ docker run --rm -v {{CONFIG_FOLDER_PATH}}:/ssv-dkg/data/ \
   variables={{
     CONFIG_FOLDER_PATH: '${PWD}',
     CONFIG_PATH: './data/config.yaml',
-    DKG_VERSION: 'latest',
+    DKG_VERSION: 'v4.0.0-hoodi.0',
     SIGNATURES: '0x...',
   }}
 />
