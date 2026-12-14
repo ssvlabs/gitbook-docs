@@ -75,6 +75,21 @@ The node removes the old registry automatically only if you use `NETWORK=hoodi`.
 - [ ] Restart the DKG node.
 - [ ] Make sure that the DKG endpoint is in your new Operator's metadata (step 3). Then [test the setup](/operators/operator-node/setup-sidecars/enabling-dkg/final-steps#test-the-setup).
 
+<details>
+
+<summary>**If a DKG staker asks you for help**</summary>
+
+A staker whose validator was created with DKG can move it to the new contract with two reshares. See [If you created validator keys through DKG](/stakers/hoodi-migration#3-split-your-keys-again). For that, the staker may ask you to run two extra DKG nodes for a short time, next to your main DKG node:
+
+- **An old-ID DKG node:** your real Operator key, with `operatorID` set to your **old** Operator ID. Your main DKG node stays on the new ID.
+- **A temporary DKG node:** a new, throwaway Operator key that you create yourself, with the temporary ID that the staker gives you. Don't register this key, and don't give a copy to anyone.
+
+Each extra node needs its own port, data folder and HTTPS endpoint. All nodes must run SSV DKG `v3.1.1`. See [Start DKG Node](/operators/operator-node/setup-sidecars/enabling-dkg/start-dkg-node/).
+
+When the staker's validator attests in the new cluster, stop both extra nodes. Delete the temporary key, its password file and the temporary node's data folder.
+
+</details>
+
 ### 6. Check your Operator
 
 - [ ] Find your new Operator ID in the [Web App](https://app.ssv.network) or the [Explorer](https://explorer.ssv.network/hoodi/operators), on Hoodi.
