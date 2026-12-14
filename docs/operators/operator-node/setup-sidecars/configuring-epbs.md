@@ -12,15 +12,15 @@ Upgrade your Execution and Beacon clients and SSV Node before the Gloas fork. eP
 | Network | Gloas fork |
 | --- | --- |
 | Sepolia | Activated on October 6, 2026 at 13:53:36 UTC |
-| Hoodi | Postponed, new date not set yet (was epoch `132352`, October 26, 2026). See the [Ethereum Foundation update](https://blog.ethereum.org/en/2026/10/22/glamsterdam-hoodi-delay) |
+| Hoodi | Epoch `143616`, December 15, 2026 at 19:12:24 UTC. It was postponed from epoch `132352`, see the [Ethereum Foundation update](https://blog.ethereum.org/en/2026/10/22/glamsterdam-hoodi-delay) |
 | Mainnet | Not scheduled yet |
 
-On Hoodi, the SSV Glamsterdam fork (epoch `143616`, December 15, 2026) also changes the key shares format and requires SSV Node `v3.0.0-unstable.0` or later, as described in [Key shares after the SSV Glamsterdam fork](/developers/glamsterdam-key-shares).
+On Hoodi, the SSV Glamsterdam fork (epoch `143616`, December 15, 2026) also changes the key shares format and requires SSV Node `v3.0.0-unstable.1` or later, as described in [Key shares after the SSV Glamsterdam fork](/developers/glamsterdam-key-shares).
 
 ## Upgrade your nodes
 
-1. Upgrade your Execution and Beacon clients to releases that match the current fork schedule of your network, as described in the [Ethereum Foundation update](https://blog.ethereum.org/en/2026/10/22/glamsterdam-hoodi-delay). If you run multiple Beacon nodes, upgrade **all** of them.
-2. Upgrade SSV Node to `v2.5.0` or later, and restart it **after** all Beacon nodes are upgraded. See [How do I update my node?](/operators/operator-node/maintenance/troubleshooting#faq) for the steps.
+1. Upgrade your Execution and Beacon clients to releases that match the current fork schedule of your network. For Hoodi, see the client versions in the [SSV Node release notes](https://github.com/ssvlabs/ssv/releases/tag/v3.0.0-unstable.1). If you run multiple Beacon nodes, upgrade **all** of them.
+2. Upgrade SSV Node to `v2.5.0` or later on Sepolia and mainnet, or to `v3.0.0-unstable.1` or later on Hoodi (see [Key shares after the SSV Glamsterdam fork](/developers/glamsterdam-key-shares)). Restart it **after** all Beacon nodes are upgraded. See [How do I update my node?](/operators/operator-node/maintenance/troubleshooting#faq) for the steps.
 
 :::danger Upgrade order matters
 SSV Node reads the fork schedule only once, at startup, from the first Beacon node that connects. If a Beacon node later schedules a fork (such as Gloas) that SSV Node didn't start with, SSV Node logs an error, and **shuts down on purpose** when the fork is 2 epochs away or less.

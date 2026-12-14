@@ -25,7 +25,7 @@ The fork activates on **Hoodi** on December 15, 2026 at 19:12:24 UTC (epoch `143
 - From the fork, SSV nodes accept only the new layout. There is no period in which both are accepted.
 - What counts is the timestamp of the block that includes the registration transaction, not the time the key shares were generated.
 - The SSV contract does not check the layout. A registration with the wrong layout succeeds on-chain, the operators ignore it, and it still uses up the owner nonce. The validator does not start, and the key shares must be generated again with the next nonce.
-- Validators registered before the fork are not affected.
+- On Hoodi, the SSV contracts were relaunched before the fork. Validators of the retired contract must register again on the new one, see [Hoodi Migration for Stakers](/stakers/hoodi-migration). Validators registered on the new contract before the fork keep working.
 
 The tools do not check the fork time. The version you run decides which layout you get.
 
@@ -36,7 +36,7 @@ The tools do not check the fork time. The version you run decides which layout y
 | [SSV SDK](/developers/SSV-SDK) | `1.1.0` (`npm i @ssv-labs/ssv-sdk`) | `2.0.0-hoodi.0` (`npm i @ssv-labs/ssv-sdk@hoodi`) |
 | [SSV Keys CLI](/stakers/tools/ssv-keys-cli) | `v2.0.0` | `v3.0.0-hoodi.0` |
 | [SSV DKG](/stakers/tools/ssv-dkg-client) | `v3.1.1` (`ssvlabs/ssv-dkg:latest`) | `v4.0.0-hoodi.0` (`ssvlabs/ssv-dkg:v4.0.0-hoodi.0`) |
-| SSV Node | `v2.5.2` | `v3.0.0-unstable.0` or later |
+| SSV Node | Mainnet: `v2.5.2`. Hoodi: install the version on the right before the fork. | `v3.0.0-unstable.1` or later (`ssvlabs/ssv-node:v3.0.0-unstable.1`) |
 
 The Hoodi versions are pre-releases. A plain `npm install`, the `latest` Docker tag and the latest GitHub release keep pointing at the mainnet versions. The Hoodi versions of the SSV SDK, SSV Keys and SSV DKG refuse to create key shares for mainnet, and the Hoodi version of SSV Node must not be used on mainnet.
 
@@ -60,7 +60,7 @@ This page does not yet cover how the SSV Web App handles the new key shares form
 
 ### Key shares from an earlier DKG ceremony
 
-Key shares from a ceremony run before the fork cannot be registered on Hoodi after it. You do not need a new ceremony. Run [`resign`](/stakers/tools/ssv-dkg-client/update-owner-nonce-in-key-shares) with `v4.0.0-hoodi.0` and the original `proofs.json`. The owner must sign a new message, because signatures made with `v3.1.1` are not valid for `v4.0.0-hoodi.0`.
+Key shares from a ceremony run before the fork cannot be registered on Hoodi after it. You do not need a new ceremony. Run [`resign`](/stakers/tools/ssv-dkg-client/update-owner-nonce-in-key-shares) with `v4.0.0-hoodi.0` and the original `proofs.json`. The owner must sign a new message, because signatures made with `v3.1.1` are not valid for `v4.0.0-hoodi.0`. This works only for a ceremony with the current Operator IDs on the new Hoodi contract. For a validator of the retired contract, see [If you created validator keys through DKG](/stakers/hoodi-migration#3-split-your-keys-again).
 
 ### Key shares from SSV Keys or the SSV SDK
 
@@ -68,7 +68,7 @@ Split the validator keystore again with the Hoodi version. Old key shares cannot
 
 ## If you operate a node on Hoodi
 
-1. Upgrade SSV Node to `v3.0.0-unstable.0` or later **before December 15, 2026 at 19:05 UTC**. Every operator of a cluster must already run `v2.5.2` or later before any of them upgrades. See [How do I update my node?](/operators/operator-node/maintenance/troubleshooting#faq) for the steps, and the [release notes](https://github.com/ssvlabs/ssv/releases) for the client versions the fork requires.
+1. Upgrade SSV Node to `v3.0.0-unstable.1` or later **before December 15, 2026 at 19:12:24 UTC**. Use the pinned image `ssvlabs/ssv-node:v3.0.0-unstable.1`, and set the same tag in `docker-compose.yaml`: the `latest` tag still points at `v2.5.2`. `v3.0.0-unstable.0` follows the retired Hoodi contract, see [Hoodi Migration for Operators](/operators/hoodi-migration). Every operator of a cluster must already run `v2.5.2` or later before any of them upgrades. See [How do I update my node?](/operators/operator-node/maintenance/troubleshooting#faq) for the steps, and the [release notes](https://github.com/ssvlabs/ssv/releases) for the client versions the fork requires.
 2. If you run a DKG node, move it to `ssvlabs/ssv-dkg:v4.0.0-hoodi.0` at the fork. See [Start DKG Node](/operators/operator-node/setup-sidecars/enabling-dkg/start-dkg-node#upgrading-the-dkg-node).
 
 :::danger Upgrade before the fork

@@ -54,7 +54,7 @@ Hoodi from the SSV Glamsterdam fork (`v2.0.0`): the file version is `v2.0.0`, an
   "publicKey": "VALIDATOR_PUBKEY",
   "operators": [ ... ],
   "chainId": 560048,
-  "contractAddress": "0x58410Bef803ECd7E63B23664C586A6DB72DAf59c"
+  "contractAddress": "0x80b1D93D1b27d0C2f6Bf11F8A29337537De575d2"
 }
 ```
 
