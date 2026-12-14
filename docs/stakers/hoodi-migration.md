@@ -60,9 +60,50 @@ You need new key shares, because the Operator IDs and your nonce changed. Use yo
 - [ ] Split your keys with the new Operators. The Web App fills in your owner address and nonce for you. Follow [Split Keys](/stakers/validator-onboarding/split-keys). You can also use the [SSV Keys CLI](/stakers/tools/ssv-keys-cli) directly.
 - [ ] Make sure that you use the **new** Operator IDs, and nonce `0` for your first validator.
 
-:::caution Validators created with DKG
-The steps on this page need the validator keystore. If you created your validator with DKG and don't have its keystore, you can't move it with these steps. Create a new validator instead: see [Creating a New Validator](/stakers/solo-stakers/creating-a-new-validator). Ask in [Discord](https://discord.gg/5vT22pRBrf) if you need help with your old validator.
+If you created your validator with DKG, you don't have a keystore to split. Open **If you created validator keys through DKG** below, and follow it in place of this step.
+
+<details>
+
+<summary>**If you created validator keys through DKG**</summary>
+
+#### Why the usual DKG flows don't work
+
+Each DKG key share is bound to the Operator ID it was created for. Your Operators kept their keys but got new IDs, so:
+- You can't reuse your old `keyshares.json` with the new IDs.
+- `resign` isn't enough: it keeps the shares bound to the old IDs.
+- A direct `reshare` from the old IDs to the new IDs fails, because the same Operator key is in both sets.
+
+You can keep your validator key with **two reshares**, through temporary keys. Each reshare follows [Change Operator Set](/stakers/tools/ssv-dkg-client/change-operator-set-and-reshare-validator-key-shares).
+
+:::danger Each Operator runs their own temporary node
+Each temporary node holds a key share. If one party runs enough temporary nodes to reach the threshold (for example 3 of 4), that party can rebuild your validator key.
 :::
+
+#### What you need
+
+- [ ] Your original `proofs.json` and your owner wallet.
+- [ ] One **temporary DKG node** from each Operator of your cluster:
+  - It uses a new, throwaway Operator key. This key is never registered on-chain.
+  - It uses a temporary Operator ID that you choose. It must not be one of the old or new Operator IDs, for example `900001` to `900004`. Set the same ID as `operatorID` in the node's configuration.
+  - The node must be reachable by the initiator, like any [DKG node](/operators/operator-node/setup-sidecars/enabling-dkg/start-dkg-node/).
+- [ ] An `operators_info.json` file with all three sets: the old IDs, the temporary IDs and the new IDs, each with its public key and IP. See [Operators Data](/stakers/tools/ssv-dkg-client/operators-data#provide-the-data-as-json). The temporary IDs aren't in the SSV API, so always use this file.
+
+#### Steps
+
+1. [ ] **Reshare from the old IDs to the temporary IDs.** Your Operators' real DKG nodes must still run with their **old** IDs. A threshold of the old Operators is enough, for example 3 of 4. Your owner wallet signs the reshare message.
+2. [ ] **Ask your Operators to switch** their real DKG nodes to their **new** IDs.
+3. [ ] **Reshare from the temporary IDs to the new IDs.** Use the `proofs.json` from step 1, and the owner nonce on the new contract (`0` for your first validator). Your owner wallet signs again.
+4. [ ] **Check the result:** the `keyshares.json` from step 3 has your validator's public key and the new Operator IDs.
+5. [ ] **Remove the temporary material:** ask your Operators to delete their temporary keys and stop the temporary nodes. Delete the output of step 1.
+6. [ ] Continue with step 4 below to register the validator, with the `keyshares.json` from step 3.
+
+:::warning Register before the Glamsterdam fork
+Key shares from SSV DKG `v3.1.1` can be registered only before the fork (**December 15, 2026, at 19:12 UTC**). After the fork, run `resign` with the Hoodi version of SSV DKG on the `proofs.json` from step 3 before you register.
+:::
+
+Ask in [Discord](https://discord.gg/5vT22pRBrf) if you need help with these steps.
+
+</details>
 
 ### 4. Register your validators and fund the cluster
 
