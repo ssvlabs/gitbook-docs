@@ -35,9 +35,9 @@ sidebar_position: 5
 | Contract        | Address                                                                                                      |
 | ----------------- | ----------------------------------------------------------------------------------------------------------------------------- |
 | SSV Token         | [0x9F5d4Ec84fC4785788aB44F9de973cF34F7A038e](https://hoodi.etherscan.io/address/0x9F5d4Ec84fC4785788aB44F9de973cF34F7A038e) |
-| SSV Network       | [0x58410Bef803ECd7E63B23664C586A6DB72DAf59c](https://hoodi.etherscan.io/address/0x58410Bef803ECd7E63B23664C586A6DB72DAf59c) |
-| SSV Network Views | [0x5AdDb3f1529C5ec70D77400499eE4bbF328368fe](https://hoodi.etherscan.io/address/0x5AdDb3f1529C5ec70D77400499eE4bbF328368fe) |
-| cSSV Token         | [0x6e1a5d27361c666f681af06535c8Ac773E571d4d](https://hoodi.etherscan.io/address/0x6e1a5d27361c666f681af06535c8Ac773E571d4d) |
+| SSV Network       | [0x80b1D93D1b27d0C2f6Bf11F8A29337537De575d2](https://hoodi.etherscan.io/address/0x80b1D93D1b27d0C2f6Bf11F8A29337537De575d2) |
+| SSV Network Views | [0x1CF2b0faf2137CeEfC308D79b0f5ed5EF8025D64](https://hoodi.etherscan.io/address/0x1CF2b0faf2137CeEfC308D79b0f5ed5EF8025D64) |
+| cSSV Token         | [0xeDcbf05860997bdedA240dfc2814654b4f781614](https://hoodi.etherscan.io/address/0xeDcbf05860997bdedA240dfc2814654b4f781614) |
 
 
 #### ABI

@@ -227,7 +227,7 @@ Output
 Returns important DAO-set values, such as minimum liquidation collateral and liquidation threshold period, along with the protocol-wide network fee index. These values are used to calculate cluster balances, evaluate liquidation risk, and determine the ETH amount per SSV share.
 
 :::info Please note
-The `id` of `daovalues` is the address of the SSVNetwork smart contract deployed on the current chain. So in the case of Hoodi it's `	0x58410Bef803ECd7E63B23664C586A6DB72DAf59c`, the Mainnet one is `0xDD9BC35aE942eF0cFa76930954a156B3fF30a4E1`.
+The `id` of `daovalues` is the address of the SSVNetwork smart contract deployed on the current chain. So in the case of Hoodi it's `	0x80b1D93D1b27d0C2f6Bf11F8A29337537De575d2`, the Mainnet one is `0xDD9BC35aE942eF0cFa76930954a156B3fF30a4E1`.
 :::
 
 <Tabs>
@@ -263,7 +263,7 @@ The `id` of `daovalues` is the address of the SSVNetwork smart contract deployed
   `
   }
   variables={{
-    CONTRACT_ADDRESS: '0x58410Bef803ECd7E63B23664C586A6DB72DAf59c'
+    CONTRACT_ADDRESS: '0x80b1D93D1b27d0C2f6Bf11F8A29337537De575d2'
   }}
 />
 
@@ -313,7 +313,7 @@ The `id` of `daovalues` is the address of the SSVNetwork smart contract deployed
   `
   }
   variables={{
-  CONTRACT_ADDRESS: '0x58410Bef803ECd7E63B23664C586A6DB72DAf59c',
+  CONTRACT_ADDRESS: '0x80b1D93D1b27d0C2f6Bf11F8A29337537De575d2',
   SUBGRAPH_URL: 'https://api.studio.thegraph.com/query/71118/ssv-network-hoodi/version/latest'
   }}
 />
@@ -333,7 +333,7 @@ The `id` of `daovalues` is the address of the SSVNetwork smart contract deployed
   `
   }
   variables={{
-  CONTRACT_ADDRESS: '0x58410Bef803ECd7E63B23664C586A6DB72DAf59c',
+  CONTRACT_ADDRESS: '0x80b1D93D1b27d0C2f6Bf11F8A29337537De575d2',
   SUBGRAPH_URL: 'https://api.studio.thegraph.com/query/71118/ssv-network-hoodi/version/latest'
   }}
 />
@@ -408,7 +408,7 @@ Returns the data needed to compute the [cluster balance](/learn/network-overview
   `
   }
   variables={{
-  CONTRACT_ADDRESS: '0x58410Bef803ECd7E63B23664C586A6DB72DAf59c',
+  CONTRACT_ADDRESS: '0x80b1D93D1b27d0C2f6Bf11F8A29337537De575d2',
   OPERATOR_IDS: '"5", "6", "7", "8"',
   CLUSTER_ID: '0x0f1651507bdd33d3d18a5732c22d4713020cd100-5-6-7-8',
   }}
@@ -460,7 +460,7 @@ Returns the data needed to compute the [cluster balance](/learn/network-overview
   `
   }
   variables={{
-  CONTRACT_ADDRESS: '0x58410Bef803ECd7E63B23664C586A6DB72DAf59c',
+  CONTRACT_ADDRESS: '0x80b1D93D1b27d0C2f6Bf11F8A29337537De575d2',
   OPERATOR_IDS: '"5", "6", "7", "8"',
   CLUSTER_ID: '0x0f1651507bdd33d3d18a5732c22d4713020cd100-5-6-7-8',
   SUBGRAPH_URL: 'https://api.studio.thegraph.com/query/71118/ssv-network-hoodi/version/latest'
@@ -482,7 +482,7 @@ Returns the data needed to compute the [cluster balance](/learn/network-overview
   `
   }
   variables={{
-  CONTRACT_ADDRESS: '0x58410Bef803ECd7E63B23664C586A6DB72DAf59c',
+  CONTRACT_ADDRESS: '0x80b1D93D1b27d0C2f6Bf11F8A29337537De575d2',
   OPERATOR_IDS: '"5\", \"6\", \"7\", \"8\"',
   CLUSTER_ID: '0x0f1651507bdd33d3d18a5732c22d4713020cd100-5-6-7-8',
   SUBGRAPH_URL: 'https://api.studio.thegraph.com/query/71118/ssv-network-hoodi/version/latest'
@@ -1234,7 +1234,7 @@ Returns data for the 10 most recently updated clusters with 4 validators by sort
   `
   }
   variables={{
-  CONTRACT_ADDRESS: '0x58410Bef803ECd7E63B23664C586A6DB72DAf59c',
+  CONTRACT_ADDRESS: '0x80b1D93D1b27d0C2f6Bf11F8A29337537De575d2',
   SUBGRAPH_URL: 'https://api.studio.thegraph.com/query/71118/ssv-network-hoodi/version/latest'
   }}
 />
