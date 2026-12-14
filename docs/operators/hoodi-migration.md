@@ -79,14 +79,14 @@ The node removes the old registry automatically only if you use `NETWORK=hoodi`.
 
 <summary>**If a DKG staker asks you for help**</summary>
 
-A staker whose validator was created with DKG can move it to the new contract with two reshares. See [If you created validator keys through DKG](/stakers/hoodi-migration#3-split-your-keys-again). For that, the staker may ask you to run two extra DKG nodes for a short time, next to your main DKG node:
+A staker whose validator was created with DKG can move it to the new contract with reshares. See [If you created validator keys through DKG](/stakers/hoodi-migration#3-split-your-keys-again). For that, the staker may ask you to run extra DKG nodes for a short time, next to your main DKG node:
 
-- **An old-ID DKG node:** your real Operator key, with `operatorID` set to your **old** Operator ID. Your main DKG node stays on the new ID.
-- **A temporary DKG node:** a new, throwaway Operator key that you create yourself, with the temporary ID that the staker gives you. Don't register this key, and don't give a copy to anyone.
+- **An old-ID DKG node**, if you were in the staker's old cluster: your real Operator key, with `operatorID` set to your **old** Operator ID. Your main DKG node stays on the new ID.
+- **A temporary DKG node**, if you are in the staker's new cluster: a new, throwaway Operator key that you create yourself. Don't register this key, and don't give a copy to anyone. Choose one temporary ID, outside the range of real Operator IDs (for example `900000` plus your new Operator ID), and give the same ID to every staker you help.
 
-Each extra node needs its own port, data folder and HTTPS endpoint. All nodes must run SSV DKG `v3.1.1`. See [Start DKG Node](/operators/operator-node/setup-sidecars/enabling-dkg/start-dkg-node/).
+Each extra node needs its own port, data folder and HTTPS endpoint, and `ethEndpointURL` set to a Hoodi execution node. All your DKG nodes must run the same SSV DKG version as the staker and as your main DKG node: `v3.1.1` before the fork, the Hoodi version (`v4.0.0-hoodi.0`) after it. See [Start DKG Node](/operators/operator-node/setup-sidecars/enabling-dkg/start-dkg-node/).
 
-When the staker's validator attests in the new cluster, stop both extra nodes. Delete the temporary key, its password file and the temporary node's data folder.
+When the validators of all the stakers you help attest in their new clusters, stop the extra nodes. Delete the temporary key, its password file and the temporary node's data folder.
 
 </details>
 
