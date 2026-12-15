@@ -41,10 +41,12 @@ Before you register validators, stop the previous validator setup and wait 2-3 e
 This page does not yet cover how the SSV Web App handles the new key shares format on Hoodi after the SSV Glamsterdam fork. That part of the documentation is incomplete and will be added. See [Key shares after the SSV Glamsterdam fork](/developers/glamsterdam-key-shares).
 :::
 
-The Web App supports up to **80 validators per registration transaction**. If your file includes more than 80 validators, upload the same file again in multiple batches until all validators are registered.
+On mainnet, the Web App supports up to **80 validators per registration transaction**. If your file includes more than 80 validators, upload the same file again in multiple batches until all validators are registered.
 
 - **500 validators** = 7 batches total (6 × 80 and 1 × 20)
 - **1,000 validators** = 13 batches total (12 × 80 and 1 × 40)
+
+On Hoodi from the SSV Glamsterdam fork, fewer validators fit in one transaction: 65 for a cluster of four operators. See [the limits per cluster size](/developers/glamsterdam-key-shares#if-you-register-validators-on-hoodi).
 
 #### 3. Fund and register the first batch
 
@@ -52,7 +54,7 @@ Approve the ETH funding amount and sign the registration transaction for the fir
 
 #### 4. Verify the first batch before continuing
 
-After the first 80 validators are registered, pause and confirm that:
+After the first batch is registered, pause and confirm that:
 - the validators started attesting again
 - no unexpected errors appear in your monitoring tools
 - the operator set, validator count, and cluster funding look correct

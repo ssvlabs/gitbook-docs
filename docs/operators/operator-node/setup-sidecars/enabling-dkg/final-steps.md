@@ -69,8 +69,8 @@ https://api.ssv.network/api/v4/{{NETWORK}}/operators/{{OPERATOR_ID}}
   language="sh"
   template={
   `
-  docker run --rm -v {{FOLDER_PATH}}:/ssv-dkg/data/ \  
-    "ssvlabs/ssv-dkg:latest" ping \  
+  docker run --rm -v {{FOLDER_PATH}}:/ssv-dkg/data/ \\
+    "ssvlabs/ssv-dkg:latest" ping \\
     --operatorsInfoPath {{OPERATOR_INFO}}
   `
   }
@@ -86,8 +86,8 @@ If your DKG node serves Hoodi from the SSV Glamsterdam fork, run `ping` with the
   language="sh"
   template={
   `
-  docker run --rm -v {{FOLDER_PATH}}:/ssv-dkg/data/ \  
-    "ssvlabs/ssv-dkg:v4.0.0-hoodi.0" ping \  
+  docker run --rm -v {{FOLDER_PATH}}:/ssv-dkg/data/ \\
+    "ssvlabs/ssv-dkg:v4.0.0-hoodi.0" ping \\
     --operatorsInfoPath {{OPERATOR_INFO}}
   `
   }

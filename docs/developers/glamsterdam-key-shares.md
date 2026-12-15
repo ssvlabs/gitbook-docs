@@ -24,7 +24,7 @@ The fork activates on **Hoodi** on December 15, 2026 at 19:12:24 UTC (epoch `143
 - Before the fork, SSV nodes accept only the current key shares layout.
 - From the fork, SSV nodes accept only the new layout. There is no period in which both are accepted.
 - What counts is the timestamp of the block that includes the registration transaction, not the time the key shares were generated.
-- The SSV contract does not check the layout. A registration with the wrong layout succeeds on-chain, the operators ignore it, and it still uses up the owner nonce. The validator does not start, and the key shares must be generated again with the next nonce.
+- The SSV contract does not check the layout. A registration with the wrong layout succeeds on-chain, the operators ignore it, and it still uses up the owner nonce. The validator does not start, and a second registration of the same validator fails because it is already registered. First [remove the validator](/stakers/validator-offboarding/removing-a-validator), then generate the key shares again with the right tool version and the current owner nonce, and register again.
 - On Hoodi, the SSV contracts were relaunched before the fork. Validators of the retired contract must register again on the new one, see [Hoodi Migration for Stakers](/stakers/hoodi-migration). Validators registered on the new contract before the fork keep working.
 
 The tools do not check the fork time. The version you run decides which layout you get.
@@ -33,7 +33,7 @@ The tools do not check the fork time. The version you run decides which layout y
 
 | Tool | Mainnet, and Hoodi before the fork | Hoodi from the fork |
 | --- | --- | --- |
-| [SSV SDK](/developers/SSV-SDK) | `1.1.0` (`npm i @ssv-labs/ssv-sdk`) | `2.0.0-hoodi.0` (`npm i @ssv-labs/ssv-sdk@hoodi`) |
+| [SSV SDK](/developers/SSV-SDK) | `1.1.1` (`npm i @ssv-labs/ssv-sdk`) | `2.0.0-hoodi.0` (`npm i @ssv-labs/ssv-sdk@hoodi`) |
 | [SSV Keys CLI](/stakers/tools/ssv-keys-cli) | `v2.0.0` | `v3.0.0-hoodi.0` |
 | [SSV DKG](/stakers/tools/ssv-dkg-client) | `v3.1.1` (`ssvlabs/ssv-dkg:latest`) | `v4.0.0-hoodi.0` (`ssvlabs/ssv-dkg:v4.0.0-hoodi.0`) |
 | SSV Node | Mainnet: `v2.5.2`. Hoodi: install the version on the right before the fork. | `v3.0.0-unstable.1` or later (`ssvlabs/ssv-node:v3.0.0-unstable.1`) |
@@ -78,7 +78,7 @@ The fork also changes how SSV nodes identify gossip messages. After the fork, a 
 A DKG ceremony only works when the initiator and every operator run the same `ssv-dkg` version. An operator on `v3.1.1` cannot take part in a `v4.0.0-hoodi.0` ceremony, and the other way round.
 
 :::info Operators on both networks
-`v4.0.0-hoodi.0` does not serve mainnet ceremonies. If you operate on mainnet and on Hoodi, run two DKG nodes: `v3.1.1` for mainnet and `v4.0.0-hoodi.0` for Hoodi.
+`v4.0.0-hoodi.0` does not serve mainnet ceremonies. If you operate on mainnet and on Hoodi, run two DKG nodes: `v3.1.1` for mainnet and `v4.0.0-hoodi.0` for Hoodi. On the same host, the second node also needs its own port, container name and DKG endpoint.
 :::
 
 ## Errors you may see

@@ -26,7 +26,7 @@ SSV DKG uses [drand's DKG protocol](https://drand.love/docs/cryptography/#setup-
 | Hoodi from the SSV Glamsterdam fork | `v4.0.0-hoodi.0` | `ssvlabs/ssv-dkg:v4.0.0-hoodi.0` |
 
 :::warning Hoodi: upgrade for the SSV Glamsterdam fork
-From December 15, 2026, DKG ceremonies for Hoodi require `ssv-dkg` `v4.0.0-hoodi.0`. The initiator and every operator in the ceremony must run the same version. Mainnet stays on `v3.1.1`. See [Key shares after the SSV Glamsterdam fork](/developers/glamsterdam-key-shares).
+From December 15, 2026 at 19:12:24 UTC (epoch `143616`), DKG ceremonies for Hoodi require `ssv-dkg` `v4.0.0-hoodi.0`. The initiator and every operator in the ceremony must run the same version. Mainnet stays on `v3.1.1`. See [Key shares after the SSV Glamsterdam fork](/developers/glamsterdam-key-shares).
 :::
 
 ## Documentation flow

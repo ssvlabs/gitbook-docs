@@ -28,12 +28,16 @@ Before using this example, make sure you have:
 
 Install the SSV SDK and required dependencies:
 
-```bash
-# Hoodi from the SSV Glamsterdam fork
-npm install @ssv-labs/ssv-sdk@hoodi viem
+For mainnet, and for Hoodi before the SSV Glamsterdam fork:
 
-# Mainnet, and Hoodi before the fork
+```bash
 npm install @ssv-labs/ssv-sdk viem
+```
+
+For Hoodi from the SSV Glamsterdam fork:
+
+```bash
+npm install @ssv-labs/ssv-sdk@hoodi viem
 ```
 
 ## Initialize the SDK

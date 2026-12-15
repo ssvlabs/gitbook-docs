@@ -260,7 +260,7 @@ To move your DKG node to a new version, for example to `v4.0.0-hoodi.0` for Hood
 `ethEndpointURL` must point at an Execution node of the network your DKG node serves. Resign and reshare requests now carry a chain ID, and the DKG node checks it against the chain of that Execution node. If they differ, the request fails with `message chain ID differs from the node's chain ID`.
 
 :::info Operators on both networks
-`v4.0.0-hoodi.0` does not serve mainnet ceremonies. If you operate on mainnet and on Hoodi, run two DKG nodes: `v3.1.1` for mainnet and `v4.0.0-hoodi.0` for Hoodi. Give each its own configuration folder, with the operator ID and `ethEndpointURL` of its network.
+`v4.0.0-hoodi.0` does not serve mainnet ceremonies. If you operate on mainnet and on Hoodi, run two DKG nodes: `v3.1.1` for mainnet and `v4.0.0-hoodi.0` for Hoodi. Give each its own configuration folder, with the operator ID and `ethEndpointURL` of its network. On the same host, the second node also needs its own port, container name and DKG endpoint.
 :::
 
 ## What's next?

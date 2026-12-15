@@ -75,7 +75,7 @@ Archive the original keystores in offline storage after the split.
 
 If you prefer a programmatic flow, use the [SSV-SDK Quickstart](/developers) or the [SSV-SDK Overview](/developers/SSV-SDK) to generate key shares from keystores.
 
-For mainnet, use SSV SDK `1.1.0` (`npm i @ssv-labs/ssv-sdk`). For Hoodi from the SSV Glamsterdam fork, use `2.0.0-hoodi.0` (`npm i @ssv-labs/ssv-sdk@hoodi`).
+For mainnet, use SSV SDK `1.1.1` (`npm i @ssv-labs/ssv-sdk`). For Hoodi from the SSV Glamsterdam fork, use `2.0.0-hoodi.0` (`npm i @ssv-labs/ssv-sdk@hoodi`).
 
 The same safety rules apply: keep key handling offline and use a clear password policy.
 

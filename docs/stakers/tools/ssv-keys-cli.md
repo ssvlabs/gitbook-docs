@@ -75,7 +75,7 @@ Note that if there are missing arguments that the CLI needs, it will ask you for
 With `v3.0.0-hoodi.0`, a key shares file is valid only for the selected network, owner address and owner nonce. When a folder is provided, the keystore files are processed in path order and the n-th file (counting from 0) uses the owner nonce plus n.
 
 `v3.0.0-hoodi.0` also checks its inputs more strictly than `v2.0.0`:
-- Write each argument as `--name=value` or `-short=value`, as in the examples below. A shortened form of `--network` is refused.
+- Write each argument as `--name=value` or `-short=value`, as in the examples below. An abbreviation of `--network`, such as `--net`, is refused. The short form `-nw` is accepted.
 - Operator IDs must be positive whole numbers, with no duplicates.
 - If an input is refused, no key shares file is written and the command exits with an error.
 - An existing key shares file is never replaced.

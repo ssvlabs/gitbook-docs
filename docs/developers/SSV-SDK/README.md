@@ -34,7 +34,7 @@ For Hoodi from the SSV Glamsterdam fork, install the `hoodi` pre-release instead
 npm i @ssv-labs/ssv-sdk@hoodi
 ```
 
-`2.0.0-hoodi.0` creates and registers key shares for Hoodi only. Use `1.1.0` for mainnet.
+`2.0.0-hoodi.0` creates and registers key shares for Hoodi only. Use `1.1.1` for mainnet.
 
 ## Initialization
 

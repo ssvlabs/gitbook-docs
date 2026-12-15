@@ -141,9 +141,9 @@ Example output:
 }
 ```
 
-In `2.0.0-hoodi.0`, key shares with proofs of possession are fully verified against the owner and the network of the SDK instance, and the result has two more categories:
-- `notRegistrable` - Key shares in the current layout, which cannot be registered on Hoodi from the [SSV Glamsterdam fork](/developers/glamsterdam-key-shares). Each entry is `{ item, reason }`. Use SSV SDK `1.1.0` to register them before the fork, or on mainnet.
-- `unverified` - Payloads with proofs of possession but without the `registration` field that `generateKeyShares` adds. Their layout is checked, but their proofs and owner nonce cannot be checked. They are also listed in `available`.
+In `2.0.0-hoodi.0`, key shares with proofs of possession are verified against the owner and the network of the SDK instance, and the result has two more categories:
+- `notRegistrable` - Key shares in the current layout, which cannot be registered on Hoodi from the [SSV Glamsterdam fork](/developers/glamsterdam-key-shares). Each entry is `{ item, reason }`. Use SSV SDK `1.1.1` to register them before the fork, or on mainnet.
+- `unverified` - Payloads with proofs of possession but without the `registration` field that `generateKeyShares` adds. Their layout is checked, but their proofs and owner nonce cannot be checked. They are also listed in `available`, but the SDK has not verified them. Register them only if you trust how they were generated, or generate them again with `generateKeyShares`.
 
 ### `validateEvent()`
 
