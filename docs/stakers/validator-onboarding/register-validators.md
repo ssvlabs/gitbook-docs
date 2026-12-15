@@ -13,6 +13,10 @@ Before you register validators, make sure you have:
 - the correct `keyshares.json` file
 - your previous validator setup turned off
 
+:::warning Hoodi: new key shares format from December 15, 2026
+From the SSV Glamsterdam fork on Hoodi, SSV nodes accept only key shares that carry a proof of possession. Key shares generated with earlier tool versions can no longer be registered on Hoodi. Mainnet is not affected. See [Key shares after the SSV Glamsterdam fork](/developers/glamsterdam-key-shares) for the versions to use.
+:::
+
 :::danger Slashing warning
 Before you register validators, stop the previous validator setup and wait 2-3 epochs to confirm there are no successful attestations. Registering while another setup is still active can cause slashing.
 :::
@@ -33,10 +37,16 @@ Before you register validators, stop the previous validator setup and wait 2-3 e
 3. Confirm that the operator IDs match your recorded values.
 4. Check the validator count before you continue.
 
-The Web App supports up to **80 validators per registration transaction**. If your file includes more than 80 validators, upload the same file again in multiple batches until all validators are registered.
+:::info Web App on Hoodi
+This page does not yet cover how the SSV Web App handles the new key shares format on Hoodi after the SSV Glamsterdam fork. That part of the documentation is incomplete and will be added. See [Key shares after the SSV Glamsterdam fork](/developers/glamsterdam-key-shares).
+:::
+
+On mainnet, the Web App supports up to **80 validators per registration transaction**. If your file includes more than 80 validators, upload the same file again in multiple batches until all validators are registered.
 
 - **500 validators** = 7 batches total (6 × 80 and 1 × 20)
 - **1,000 validators** = 13 batches total (12 × 80 and 1 × 40)
+
+On Hoodi from the SSV Glamsterdam fork, fewer validators fit in one transaction: 65 for a cluster of four operators. See [the limits per cluster size](/developers/glamsterdam-key-shares#if-you-register-validators-on-hoodi).
 
 #### 3. Fund and register the first batch
 
@@ -44,7 +54,7 @@ Approve the ETH funding amount and sign the registration transaction for the fir
 
 #### 4. Verify the first batch before continuing
 
-After the first 80 validators are registered, pause and confirm that:
+After the first batch is registered, pause and confirm that:
 - the validators started attesting again
 - no unexpected errors appear in your monitoring tools
 - the operator set, validator count, and cluster funding look correct

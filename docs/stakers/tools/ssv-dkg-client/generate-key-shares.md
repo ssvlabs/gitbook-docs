@@ -14,6 +14,11 @@ import InlineEditableCodeBlock from '@site/src/components/InlineEditableCodeBloc
 - [**Operator Data**](operators-data): the selected operator IDs and a current operators info file with DKG metadata
 - [**Command or Config**](commands-and-config): the required command or YAML configuration details
 - [**Installation**](/stakers/tools/ssv-dkg-client#installation): a machine with Docker installed OR ssv-dkg built locally from source
+- **Version:** `v3.1.1` (`latest`) for mainnet. For Hoodi from the SSV Glamsterdam fork, `v4.0.0-hoodi.0`
+
+:::warning Hoodi: new key shares format from December 15, 2026
+From the SSV Glamsterdam fork on Hoodi, SSV nodes accept only key shares that carry a proof of possession. Key shares generated with earlier tool versions can no longer be registered on Hoodi. Mainnet is not affected. See [Key shares after the SSV Glamsterdam fork](/developers/glamsterdam-key-shares) for the versions to use.
+:::
 
 Outdated or incomplete operator metadata can block ceremony startup. A stale endpoint, missing RSA public key, or mismatched DKG metadata can cause validation to fail before the ceremony begins.
 
@@ -35,6 +40,8 @@ docker run --rm -v {{CONFIG_FOLDER_PATH}}:/ssv-dkg/data/ \
   }}
 />
 
+To check operators for a Hoodi ceremony from the SSV Glamsterdam fork, replace `latest` with `v4.0.0-hoodi.0`. On Hoodi from the fork, every selected operator must run `v4.0.0-hoodi.0`.
+
 If signed healthchecks fail, fix the operator metadata in your operators info file first. The ceremony will not start successfully with stale or mismatched operator identity data.
 
 ## Generate Key Shares
@@ -54,7 +61,7 @@ docker run --rm -v {{CONFIG_FOLDER_PATH}}:/ssv-dkg/data/ \
   variables={{
     CONFIG_FOLDER_PATH: '${PWD}',
     CONFIG_PATH: './data/config.yaml',
-    DKG_VERSION: 'latest',
+    DKG_VERSION: 'v4.0.0-hoodi.0',
   }}
 />
 
@@ -83,7 +90,7 @@ docker run --rm -v {{HOST_PATH}}:/ssv-dkg/data/ -it "ssvlabs/ssv-dkg:{{DKG_VERSI
 `}
   variables={{
     HOST_PATH: '${PWD}',
-    DKG_VERSION: 'latest',
+    DKG_VERSION: 'v4.0.0-hoodi.0',
     OWNER_ADDRESS: '0x...',
     OWNER_NONCE: '0',
     WITHDRAWAL_ADDRESS: '0x...',
@@ -96,6 +103,8 @@ docker run --rm -v {{HOST_PATH}}:/ssv-dkg/data/ -it "ssvlabs/ssv-dkg:{{DKG_VERSI
 
 </TabItem>
 </Tabs>
+
+These examples use the Hoodi version `v4.0.0-hoodi.0`. For mainnet, use `v3.1.1` (`latest`) and set the network to `mainnet`.
 
 **If the ceremony does not start check out the [Troubleshooting Section](troubleshooting)**.
 ## Output and Next Steps

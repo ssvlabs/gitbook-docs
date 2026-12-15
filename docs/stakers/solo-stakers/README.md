@@ -36,6 +36,8 @@ Before using mainnet, run the full flow on SSV testnet (Hoodi). This lets you va
 - [Hoodi documentation](/developers/testnet)
 :::
 
+On Hoodi, the key shares format changes with the SSV Glamsterdam fork on December 15, 2026. See [Key shares after the SSV Glamsterdam fork](/developers/glamsterdam-key-shares).
+
 Follow these guides:
 
 1. **Deploy SSV nodes**

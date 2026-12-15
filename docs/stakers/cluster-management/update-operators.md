@@ -31,6 +31,8 @@ Use this path if you still have the validator `keystore-*.json` file and access 
 This is a remove-and-register flow. You can generate new keyshares as the first step, but do not register the validator into the new cluster until you removed the validator.
 :::
 
+On Hoodi, the key shares format changes with the SSV Glamsterdam fork on December 15, 2026. See [Key shares after the SSV Glamsterdam fork](/developers/glamsterdam-key-shares).
+
 ### You have DKG artifacts
 
 Use this path if the validator was created through DKG and you still have the ceremony output, specifically `proofs.json`.
@@ -87,6 +89,10 @@ The Web App does not verify that the uploaded `proofs.json` belongs to the valid
 <div style={{ textAlign: 'center', width: '80%', margin: '0 auto' }}>
   <img src="/img/reshare-guide-6.png" alt="Run reshare command" />
 </div>
+
+:::info Web App on Hoodi
+This page does not yet cover how the SSV Web App handles the new key shares format on Hoodi after the SSV Glamsterdam fork. That part of the documentation is incomplete and will be added. See [Key shares after the SSV Glamsterdam fork](/developers/glamsterdam-key-shares).
+:::
 
 8. **After the command finishes successfully, click DKG Ceremony initiated**.
 

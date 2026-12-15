@@ -7,6 +7,10 @@ sidebar_position: 7
 
 SSV Network testnet is live on Hoodi and is intended for protocol development and for teams building on top of SSV Network.
 
+:::warning Hoodi: new key shares format from December 15, 2026
+From the SSV Glamsterdam fork on Hoodi, SSV nodes accept only key shares that carry a proof of possession. Key shares generated with earlier tool versions can no longer be registered on Hoodi. Mainnet is not affected. See [Key shares after the SSV Glamsterdam fork](/developers/glamsterdam-key-shares) for the versions to use.
+:::
+
 ### Web Apps
 
 Both web apps can be switched to Hoodi for testing:

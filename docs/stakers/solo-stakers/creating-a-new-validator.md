@@ -52,6 +52,12 @@ The DKG flow creates validator key shares directly with the selected SSV Network
 
 This improves key security, while your owner or withdrawal address still remains the owner of the validator.
 
+On Hoodi, the key shares format changes with the SSV Glamsterdam fork on December 15, 2026. See [Key shares after the SSV Glamsterdam fork](/developers/glamsterdam-key-shares).
+
+:::info Web App on Hoodi
+This page does not yet cover how the SSV Web App handles the new key shares format on Hoodi after the SSV Glamsterdam fork. That part of the documentation is incomplete and will be added. See [Key shares after the SSV Glamsterdam fork](/developers/glamsterdam-key-shares).
+:::
+
 ### Prerequisites
 
 - Be comfortable using the command line.

@@ -13,6 +13,10 @@ SSV Network is a permissionless network that distributes validator operations ac
 
 This guide shows how to generate validator keys, split them into keyshares, and register them on the Hoodi testnet with the SSV SDK.
 
+:::warning Hoodi: new key shares format from December 15, 2026
+From the SSV Glamsterdam fork on Hoodi, SSV nodes accept only key shares that carry a proof of possession. Key shares generated with earlier tool versions can no longer be registered on Hoodi. Mainnet is not affected. See [Key shares after the SSV Glamsterdam fork](/developers/glamsterdam-key-shares) for the versions to use.
+:::
+
 ### Introduction
 
 Before you start, review these resources for integrating with SSV Network:
@@ -41,6 +45,11 @@ This tutorial assumes you already have keystores, or that you will use the [Crea
 #### Install
 ```bash
 npm i @ssv-labs/ssv-sdk fs path web3 viem
+```
+
+For Hoodi from the SSV Glamsterdam fork, install the `hoodi` pre-release of the SDK instead:
+```bash
+npm i @ssv-labs/ssv-sdk@hoodi fs path web3 viem
 ```
 
 #### Import
@@ -355,7 +364,9 @@ async function main(): Promise<void> {
     console.log(operators.map((operator: { id: string; publicKey: string }) => operator.publicKey))
     console.log(operators.map((operator: { id: string; publicKey: string }) => Number(operator.id)))
 
-    const chunkSize = 40; // Number of validators per transaction 
+    // Number of validators per transaction. 40 works for 4 and 7 operators.
+    // Maximum for 4 / 7 / 10 / 13 operators: 80 / 40 / 30 / 20 (current), 65 / 40 / 28 / 20 (Hoodi from the SSV Glamsterdam fork)
+    const chunkSize = 40;
     for (let i = 0; i < keystoresArray.length; i += chunkSize) {
         const chunk = keystoresArray.slice(i, i + chunkSize);
 

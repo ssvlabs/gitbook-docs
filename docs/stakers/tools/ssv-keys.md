@@ -8,6 +8,8 @@ unlisted: true
 Please note: SSV Keys SDK has been deprecated as it has become part of the SSV SDK.
 
 The same functionality should be done programatically with [this guide.](/developers/examples/generate-and-validate-keyshares)
+
+This library does not produce key shares that can be registered on Hoodi after the SSV Glamsterdam fork. See [Key shares after the SSV Glamsterdam fork](/developers/glamsterdam-key-shares).
 :::
 
 # SSV Keys SDK

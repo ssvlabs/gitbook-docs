@@ -41,6 +41,37 @@ Once all your Beacon nodes run the new schedule, restart SSV Node.
 
 ***
 
+### `wrong version`
+
+```bash
+wrong version: operator runs <version>
+wrong version: remote <version> local <version>
+```
+
+Your DKG node runs a different `ssv-dkg` version from the initiator. A DKG ceremony only works when the initiator and every operator run the same version. On Hoodi from the SSV Glamsterdam fork, that is `v4.0.0-hoodi.0`. On mainnet, it is `v3.1.1`. See [Upgrading the DKG node](/operators/operator-node/setup-sidecars/enabling-dkg/start-dkg-node#upgrading-the-dkg-node) and [Key shares after the SSV Glamsterdam fork](/developers/glamsterdam-key-shares).
+
+***
+
+### `failed to ssz unmarshal message`
+
+```bash
+failed to ssz unmarshal message: probably an upgrade to latest version needed
+```
+
+The initiator and an operator run different `ssv-dkg` versions. Check that your DKG node runs the version for your network, as described for [`wrong version`](#wrong-version) above.
+
+***
+
+### `message chain ID differs from the node's chain ID`
+
+```bash
+resign: message 0: message chain ID differs from the node's chain ID: node chain ID 1, message chain ID 560048
+```
+
+A resign or reshare message for one network reached a DKG node whose `ethEndpointURL` points at an Execution node of another network. In the example above, a Hoodi message (chain ID `560048`) reached a DKG node connected to mainnet (chain ID `1`). Set `ethEndpointURL` to an Execution node of the network your DKG node serves, and restart it. See [Upgrading the DKG node](/operators/operator-node/setup-sidecars/enabling-dkg/start-dkg-node#upgrading-the-dkg-node).
+
+***
+
 ### `could not connect to execution client`
 
 ```bash

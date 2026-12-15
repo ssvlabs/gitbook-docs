@@ -92,7 +92,7 @@ Tying it all together, the consensus layer of SSV is based on the Istanbul Byzan
 
 ### KeyShare
 
-Using [Distributed Key Generation](/learn/tech-overview#distributed-key-generation), the SSV protocol encrypts and splits a validator key into multiple key shares. The key shares are then distributed to multiple non-trusting nodes run by operators. This allows the validator key to be generated and then stored securely offline while the key shares are used to operate the validator.
+Using [Distributed Key Generation](/learn/tech-overview#distributed-key-generation), the SSV protocol encrypts and splits a validator key into multiple key shares. The key shares are then distributed to multiple non-trusting nodes run by operators. This allows the validator key to be generated and then stored securely offline while the key shares are used to operate the validator. On Hoodi from the SSV Glamsterdam fork, each key share also carries a proof of possession. See [Key shares after the SSV Glamsterdam fork](/developers/glamsterdam-key-shares).
 
 ### Liquidation
 

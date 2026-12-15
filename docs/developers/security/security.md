@@ -19,6 +19,7 @@ Within Distributed Validator Technology (DVT), validators are operated in cluste
 - The validator private key is split into ***n* key shares** using [Shamir Secret Sharing](/learn/tech-overview) (SSS) with a chosen threshold *t* (for example, 3-of-4 or 5-of-7).
 - Each share is encrypted to the corresponding operator’s public key. So only that operator can recover its own share, because only the operator's private key can decrypt it.
 - The resulting output contains the encrypted key shares along with the metadata required for registration on SSV Network.
+- On Hoodi from the [SSV Glamsterdam fork](/developers/glamsterdam-key-shares), each share also carries a proof of possession, signed with the share key, that binds it to the network, the SSV contract, the owner, the nonce and the operator. See [Keyshares Structure](/developers/security/keyshares-structure).
 
 ### Security properties
 - **Fault tolerance and uptime:** As long as ***t* of *n*** operators are online and honest, the validator continues to perform duties. A common safety rule is ***n* ≥ 3f + 1**, meaning 7 operators can tolerate 2 faults (→ 5-of-7 threshold).

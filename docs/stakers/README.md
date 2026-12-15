@@ -40,6 +40,8 @@ Before you use mainnet, run the full process on SSV testnet (Hoodi). This helps 
 - [Hoodi documentation](/developers/testnet)
 :::
 
+On Hoodi, the key shares format changes with the SSV Glamsterdam fork on December 15, 2026. See [Key shares after the SSV Glamsterdam fork](/developers/glamsterdam-key-shares).
+
 ### Step 1: Set up SSV nodes
 
 Deploy the SSV nodes that will operate your validators.

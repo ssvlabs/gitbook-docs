@@ -58,6 +58,8 @@ The next screen will allow you to generate KeyShares for your validator key.
 - **On Testnet**, this can be done Online, directly on the WebApp, or Offline, on your computer.
 - **On Mainnet, only the Offline** option is available.
 
+On Hoodi, the key shares format changes with the SSV Glamsterdam fork on December 15, 2026. See [Key shares after the SSV Glamsterdam fork](/developers/glamsterdam-key-shares).
+
 ![Distribute a validator](/img/distributing-a-val-5.png)
 
 <Tabs>

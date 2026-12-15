@@ -35,11 +35,15 @@ ceremony-[timestamp]/
 
 For the `keyshares.json` format, see [Keyshares Structure](/developers/security/keyshares-structure).
 
+With `v4.0.0-hoodi.0`, `keyshares.json` has version `v2.0.0`: each item's `data` also includes `chainId` and `contractAddress`, and `sharesData` carries one proof of possession per operator. See [Key shares after the SSV Glamsterdam fork](/developers/glamsterdam-key-shares).
+
 ### Proofs
 
 The proofs protect both sides of the ceremony:
 - the owner cannot change the owner address later without breaking the signed proof
 - the operator signatures can be verified against the included operator public keys
+
+The format of `proofs.json` did not change with `v4.0.0-hoodi.0`.
 
 Keep the relevant `proofs.json` file safe. You need it later if you want to [reshare to a new operator set](change-operator-set-and-reshare-validator-key-shares) or [update the owner nonce in key shares](update-owner-nonce-in-key-shares).
 

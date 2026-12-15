@@ -53,6 +53,8 @@ txn_receipt = await sdk.clusters.registerValidators({
 }).then(tx => tx.wait())
 ```
 
+In `2.0.0-hoodi.0`, for Hoodi from the [SSV Glamsterdam fork](/developers/glamsterdam-key-shares), the batch is verified before it is sent. If one entry uses the old layout, is malformed, or fails verification, nothing is sent. One transaction holds at most 65, 40, 28 or 20 validators for 4, 7, 10 or 13 operators.
+
 ### `deposit()`
 
 Executes the contract call to to deposit ETH to the cluster balance.
