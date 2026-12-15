@@ -60,9 +60,93 @@ You need new key shares, because the Operator IDs and your nonce changed. Use yo
 - [ ] Split your keys with the new Operators. The Web App fills in your owner address and nonce for you. Follow [Split Keys](/stakers/validator-onboarding/split-keys). You can also use the [SSV Keys CLI](/stakers/tools/ssv-keys-cli) directly.
 - [ ] Make sure that you use the **new** Operator IDs, and nonce `0` for your first validator.
 
-:::caution Validators created with DKG
-The steps on this page need the validator keystore. If you created your validator with DKG and don't have its keystore, you can't move it with these steps. Create a new validator instead: see [Creating a New Validator](/stakers/solo-stakers/creating-a-new-validator). Ask in [Discord](https://discord.gg/5vT22pRBrf) if you need help with your old validator.
+If you created your validator with DKG, you don't have a keystore to split. Open **If you created validator keys through DKG** below, and follow it in place of this step.
+
+<details>
+
+<summary>**If you created validator keys through DKG**</summary>
+
+#### When you need this
+
+Each DKG key share is bound to the Operator ID it was created for. Your Operators kept their keys but got new IDs, so:
+- You can't reuse your old `keyshares.json` with the new IDs.
+- `resign` isn't enough: it keeps the shares bound to the old IDs.
+- A direct `reshare` from the old IDs to the new IDs fails if an Operator's key is in both sets with different IDs.
+
+The two reshares below work when your old cluster and your new cluster each have 4 or 7 Operators. Two cases are shorter:
+- Your new cluster has the same Operators as your old cluster, and each Operator has the same ID number as before: run [`resign`](/stakers/tools/ssv-dkg-client/update-owner-nonce-in-key-shares) with the owner nonce that your registration will use. Every Operator must be online.
+- No Operator is in both clusters, **and** no ID number is in both sets: run one [reshare](/stakers/tools/ssv-dkg-client/change-operator-set-and-reshare-validator-key-shares) from the old IDs to the new IDs. You still need an old-ID DKG node from each old Operator, and one operators info file that you write yourself, as described below. Only in this case may one file hold old and new IDs. Your old and new clusters together must have at most 13 Operators, so a move from 7 to 7 Operators needs the two reshares. Set the owner nonce that your registration will use (`0` for your first registration on the new contract). Then continue with steps 3 to 5 below, with the files from this reshare.
+
+In all other cases, run the two reshares. If an ID number belongs to an old Operator and to a different new Operator, one reshare can encrypt a key share for the wrong Operator, and the checks still pass.
+
+One reshare can't hold more than 13 DKG nodes in total, old and new together. If your old or your new cluster has 10 or 13 Operators, ask in [Discord](https://discord.gg/5vT22pRBrf) before you start.
+
+You keep your validator key, so you don't need a new deposit.
+
+:::warning Deadline and version
+**Before the fork**, run each ceremony (`resign` or reshare) with SSV DKG **`v3.1.1`**. The initiator and every DKG node in a ceremony must run the same version: the old-ID nodes, the temporary nodes and the Operators' main nodes.
+
+Key shares from `v3.1.1` work only if the block that includes your registration is before **December 15, 2026, 19:12:24 UTC**. Leave a margin. A registration that lands later uses up your nonce, but the Operators ignore it and the validator doesn't start, although the Web App and the explorer show it as registered.
+
+**After the fork**, the Operators' main DKG nodes move to the Hoodi version of SSV DKG (`v4.0.0-hoodi.0`), so `v3.1.1` ceremonies with them fail. Run each ceremony with the Hoodi version on the initiator and on every node. The Hoodi version isn't released yet, and this path isn't tested yet: ask in [Discord](https://discord.gg/5vT22pRBrf) before you start.
+
+If you finished your ceremonies with `v3.1.1` but didn't register before the fork, keep the `proofs.json` from your last ceremony and don't register. When the Hoodi version is out, run `resign` with it and the owner nonce that your registration will use, then register.
 :::
+
+#### What you need
+
+- [ ] Your original `proofs.json` and your owner wallet.
+- [ ] From each Operator that was in your old cluster: an **old-ID DKG node**. It is a second DKG node with the Operator's real key and `operatorID` set to its **old** ID. Its main DKG node stays on the new ID.
+- [ ] **Four temporary DKG nodes**, from four different Operators of your new cluster. Use four, also for a cluster of 7: a reshare can't hold more than 13 nodes in total, so 7 old nodes and 7 temporary nodes fail. For each temporary node:
+  - It uses a new, throwaway Operator key. Each Operator creates its own key, and nobody else may hold a copy. This key is never registered on-chain.
+  - It uses a temporary Operator ID that the Operator chooses once and tells you. Make sure that all temporary IDs in your ceremony are different, and that none of them is an old or a new Operator ID of your cluster. If two Operators chose the same ID, ask one of them to change it.
+- [ ] Each extra node needs its own port, data folder and HTTPS endpoint, and `ethEndpointURL` set to a Hoodi execution node. It must be reachable by the initiator, like any [DKG node](/operators/operator-node/setup-sidecars/enabling-dkg/start-dkg-node/). The [Operator migration page](/operators/hoodi-migration) tells Operators what to set up.
+- [ ] **Two** operators info files. See [Operators Data](/stakers/tools/ssv-dkg-client/operators-data#provide-the-data-as-json). Write these files yourself. The SSV API and the Explorer show only the new contract, where an old ID number can belong to a different Operator or to no Operator. The temporary IDs aren't there at all. Ask each Operator for:
+  - its old ID and the endpoint of its old-ID node (the public key is its real Operator key)
+  - its temporary ID, the temporary public key and the endpoint of its temporary node
+
+  The files contain:
+  - for the first reshare: the old IDs (old-ID nodes) and the temporary IDs, each with its public key and endpoint
+  - for the second reshare: the temporary IDs and the new IDs (main nodes)
+
+:::danger Keep old and new IDs in separate files
+The new contract numbers Operators from 1 again, so the same number can belong to two different Operators. If one file has both, the key shares can be encrypted for the wrong Operators, and the checks still pass. The only exception is the one-reshare case above, where no ID number is in both sets.
+:::
+
+:::danger Keep the temporary keys separate
+Between the two reshares, the temporary nodes hold your validator's key shares. If one party holds enough temporary keys to reach the threshold (for example 3 of 4), that party can rebuild your validator key. Each temporary node must run at a different Operator, with its own key. With four temporary nodes, any three of the four temporary Operators together can rebuild the key, also for a cluster of 7. Choose the four new Operators that you trust most, and run the second reshare and the cleanup soon after the first reshare.
+:::
+
+These DKG nodes only run ceremonies. They don't perform validator duties. The slashing rule still applies: your old cluster must have stopped (step 1) before you register.
+
+#### Steps
+
+Run each reshare with steps 1 to 5 of [Change Operator Set](/stakers/tools/ssv-dkg-client/change-operator-set-and-reshare-validator-key-shares). Skip its step 6 every time, also for the one-reshare shortcut: don't remove anything and don't register after a reshare. You register once, at the end.
+
+1. [ ] **Reshare from the old IDs to the temporary IDs**, with the first file and your original `proofs.json`:
+   - List **all** old IDs, also those of Operators that are offline. At least a threshold of old-ID nodes must be online, for example 3 of 4.
+   - All temporary nodes must be online.
+   - Set nonce `0`. This reshare's nonce isn't used later.
+2. [ ] **Reshare from the temporary IDs to the new IDs**, with the second file and the `proofs.json` from step 1:
+   - Before you start, run `ping` with the second file. Every Operator must answer with its new ID.
+   - At least a threshold of temporary nodes and all new Operators must be online.
+   - Set the owner nonce that your registration will use on the new contract (`0` for your first registration there). If `proofs.json` has several validators, they get consecutive nonces in file order.
+3. [ ] **Check the result:** the `keyshares.json` from step 2 has your validator's public key, the new Operator IDs and the nonce from step 2. Check that each new ID's public key in your second file matches that Operator's key in the [Explorer](https://explorer.ssv.network/hoodi/overview). You can also check the ceremony folder:
+
+   ```bash
+   ssv-dkg verify --ceremonyDir <ceremony folder> --validators <number of validators> \
+     --withdrawAddress <withdrawal address> --owner <owner address> --nonce <nonce from step 2>
+   ```
+4. [ ] **Register:** check again that your old validators have no successful attestations for 2-3 epochs. The old key shares stay valid after a reshare. Then continue with [4. Register your validators and fund the cluster](#4-register-your-validators-and-fund-the-cluster), with the `keyshares.json` from step 2.
+5. [ ] **Clean up, after your validator attests in the new cluster:**
+   - Ask each Operator to stop its temporary node and old-ID node, and to delete the temporary key, its password file and the node's data folder.
+   - Keep the `proofs.json` from step 2: it replaces your original `proofs.json`. You can delete the output of step 1.
+
+If a reshare fails with `CEREMONY_FAILED`, ask the Operator what its DKG node log says. `wrong operator ID` means that the node runs with a different ID than your file says. You can run the reshare again after you fix the cause.
+
+Ask in [Discord](https://discord.gg/5vT22pRBrf) if you need help with these steps.
+
+</details>
 
 ### 4. Register your validators and fund the cluster
 

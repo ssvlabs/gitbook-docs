@@ -75,6 +75,21 @@ The node removes the old registry automatically only if you use `NETWORK=hoodi`.
 - [ ] Restart the DKG node.
 - [ ] Make sure that the DKG endpoint is in your new Operator's metadata (step 3). Then [test the setup](/operators/operator-node/setup-sidecars/enabling-dkg/final-steps#test-the-setup).
 
+<details>
+
+<summary>**If a DKG staker asks you for help**</summary>
+
+A staker whose validator was created with DKG can move it to the new contract with reshares. See [If you created validator keys through DKG](/stakers/hoodi-migration#3-split-your-keys-again). For that, the staker may ask you to run extra DKG nodes for a short time, next to your main DKG node:
+
+- **An old-ID DKG node**, if you were in the staker's old cluster: your real Operator key, with `operatorID` set to your **old** Operator ID. Your main DKG node stays on the new ID.
+- **A temporary DKG node**, if the staker asks you for one: a new, throwaway Operator key that you create yourself. A staker needs four temporary nodes, from four different Operators of the new cluster. Don't register this key, and don't give a copy to anyone. Choose one temporary ID, outside the range of real Operator IDs (for example `900000` plus your new Operator ID), and give the same ID to every staker you help.
+
+Each extra node needs its own port, data folder and HTTPS endpoint, and `ethEndpointURL` set to a Hoodi execution node. All your DKG nodes must run the same SSV DKG version as the staker and as your main DKG node: `v3.1.1` before the fork, the Hoodi version (`v4.0.0-hoodi.0`) after it. See [Start DKG Node](/operators/operator-node/setup-sidecars/enabling-dkg/start-dkg-node/).
+
+When the validators of all the stakers you help attest in their new clusters, stop the extra nodes. Delete the temporary key, its password file and the temporary node's data folder.
+
+</details>
+
 ### 6. Check your Operator
 
 - [ ] Find your new Operator ID in the [Web App](https://app.ssv.network) or the [Explorer](https://explorer.ssv.network/hoodi/operators), on Hoodi.
