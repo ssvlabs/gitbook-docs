@@ -73,9 +73,13 @@ Each DKG key share is bound to the Operator ID it was created for. Your Operator
 - `resign` isn't enough: it keeps the shares bound to the old IDs.
 - A direct `reshare` from the old IDs to the new IDs fails if an Operator's key is in both sets with different IDs.
 
-You need the steps below if at least one Operator of your new cluster was also in your old cluster, with a different ID. Two cases are simpler:
-- Every Operator has the same ID number as before: run [`resign`](/stakers/tools/ssv-dkg-client/update-owner-nonce-in-key-shares) with the new nonce.
-- No Operator of your old cluster is in your new cluster, and no ID number is in both sets: run one [reshare](/stakers/tools/ssv-dkg-client/change-operator-set-and-reshare-validator-key-shares) from the old IDs to the new IDs. You still need an old-ID DKG node from each old Operator, and an operators info file that you write yourself, as described below.
+The two reshares below work in every case. Two cases are shorter:
+- Your new cluster has the same Operators as your old cluster, and each Operator has the same ID number as before: run [`resign`](/stakers/tools/ssv-dkg-client/update-owner-nonce-in-key-shares) with the owner nonce that your registration will use. Every Operator must be online.
+- No Operator is in both clusters, **and** no ID number is in both sets: run one [reshare](/stakers/tools/ssv-dkg-client/change-operator-set-and-reshare-validator-key-shares) from the old IDs to the new IDs. You still need an old-ID DKG node from each old Operator, and one operators info file that you write yourself, as described below. Only in this case may one file hold old and new IDs.
+
+In all other cases, run the two reshares. If an ID number belongs to an old Operator and to a different new Operator, one reshare can encrypt a key share for the wrong Operator, and the checks still pass.
+
+The two reshares work for a cluster of 4 or 7 Operators. One reshare can't hold more than 13 DKG nodes in total. For a cluster of 10 or 13 Operators, ask in [Discord](https://discord.gg/5vT22pRBrf) before you start.
 
 You keep your validator key, so you don't need a new deposit.
 
@@ -93,7 +97,7 @@ If you finished both reshares with `v3.1.1` but didn't register before the fork,
 
 - [ ] Your original `proofs.json` and your owner wallet.
 - [ ] From each Operator that was in your old cluster: an **old-ID DKG node**. It is a second DKG node with the Operator's real key and `operatorID` set to its **old** ID. Its main DKG node stays on the new ID.
-- [ ] From each Operator of your new cluster: a **temporary DKG node**:
+- [ ] **Four temporary DKG nodes**, from four different Operators of your new cluster. Use four, also for a cluster of 7: a reshare can't hold more than 13 nodes in total, so 7 old nodes and 7 temporary nodes fail. For each temporary node:
   - It uses a new, throwaway Operator key. Each Operator creates its own key, and nobody else may hold a copy. This key is never registered on-chain.
   - It uses a temporary Operator ID that the Operator chooses once and tells you. Make sure that all temporary IDs in your ceremony are different, and that none of them is an old or a new Operator ID of your cluster. If two Operators chose the same ID, ask one of them to change it.
 - [ ] Each extra node needs its own port, data folder and HTTPS endpoint, and `ethEndpointURL` set to a Hoodi execution node. It must be reachable by the initiator, like any [DKG node](/operators/operator-node/setup-sidecars/enabling-dkg/start-dkg-node/). The [Operator migration page](/operators/hoodi-migration) tells Operators what to set up.
@@ -101,12 +105,12 @@ If you finished both reshares with `v3.1.1` but didn't register before the fork,
   - for the first reshare: the old IDs (old-ID nodes) and the temporary IDs, each with its public key and endpoint
   - for the second reshare: the temporary IDs and the new IDs (main nodes)
 
-:::danger Never put old and new IDs in one file
-The new contract numbers Operators from 1 again, so the same number can belong to two different Operators. If one file has both, the key shares can be encrypted for the wrong Operators, and the checks still pass.
+:::danger Keep old and new IDs in separate files
+The new contract numbers Operators from 1 again, so the same number can belong to two different Operators. If one file has both, the key shares can be encrypted for the wrong Operators, and the checks still pass. The only exception is the one-reshare case above, where no ID number is in both sets.
 :::
 
 :::danger Keep the temporary keys separate
-Between the two reshares, the temporary nodes hold your validator's key shares. If one party holds enough temporary keys to reach the threshold (for example 3 of 4), that party can rebuild your validator key. Each Operator must run its own temporary node, with its own key.
+Between the two reshares, the temporary nodes hold your validator's key shares. If one party holds enough temporary keys to reach the threshold (for example 3 of 4), that party can rebuild your validator key. Each temporary node must run at a different Operator, with its own key.
 :::
 
 These DKG nodes only run ceremonies. They don't perform validator duties. The slashing rule still applies: your old cluster must have stopped (step 1) before you register.
