@@ -11,8 +11,12 @@ On December 8, 2026, the Hoodi SSV Network contract was upgraded without authori
 
 Every Operator on Hoodi must register again on the new contract and update the node. This page gives the steps in the correct order. Each step links to the full instructions.
 
-:::danger Deadline: Glamsterdam
-The Glamsterdam fork activates on Hoodi on **December 15, 2026, at 19:12 UTC**. Complete these steps before the fork.
+:::warning Glamsterdam is active on Hoodi
+The Glamsterdam fork activated on Hoodi on **December 15, 2026, at 19:12:24 UTC**. If you didn't migrate your Operator yet, complete these steps now.
+:::
+
+:::info Web App on Hoodi
+Hoodi isn't available in the Web App until the Web App supports the new key shares format. If a step on this page uses the Web App and you can't select Hoodi, try again later.
 :::
 
 :::info Do you also run validators?
@@ -71,7 +75,9 @@ The node removes the old registry automatically only if you use `NETWORK=hoodi`.
 
 ### 5. Update your DKG node (if you run one)
 
+- [ ] Update the image to [`ssvlabs/ssv-dkg:v4.0.0-hoodi.0`](https://github.com/ssvlabs/ssv-dkg/releases/tag/v4.0.0-hoodi.0). The `latest` image is still `v3.1.1`, and ceremonies between different versions fail.
 - [ ] Set `operatorID` to your **new Operator ID** in the DKG node configuration. See [Start DKG Node](/operators/operator-node/setup-sidecars/enabling-dkg/start-dkg-node/).
+- [ ] Set `ethEndpointURL` to a Hoodi execution node. The default is `http://127.0.0.1:8545`. The DKG node checks the chain ID of this node before each `resign` and reshare.
 - [ ] Restart the DKG node.
 - [ ] Make sure that the DKG endpoint is in your new Operator's metadata (step 3). Then [test the setup](/operators/operator-node/setup-sidecars/enabling-dkg/final-steps#test-the-setup).
 
@@ -84,7 +90,7 @@ A staker whose validator was created with DKG can move it to the new contract wi
 - **An old-ID DKG node**, if you were in the staker's old cluster: your real Operator key, with `operatorID` set to your **old** Operator ID. Your main DKG node stays on the new ID.
 - **A temporary DKG node**, if the staker asks you for one: a new, throwaway Operator key that you create yourself. A staker needs four temporary nodes, from four different Operators of the new cluster. Don't register this key, and don't give a copy to anyone. Choose one temporary ID, outside the range of real Operator IDs (for example `900000` plus your new Operator ID), and give the same ID to every staker you help.
 
-Each extra node needs its own port, data folder and HTTPS endpoint, and `ethEndpointURL` set to a Hoodi execution node. All your DKG nodes must run the same SSV DKG version as the staker and as your main DKG node: `v3.1.1` before the fork, the Hoodi version (`v4.0.0-hoodi.0`) after it. See [Start DKG Node](/operators/operator-node/setup-sidecars/enabling-dkg/start-dkg-node/).
+Each extra node needs its own port, data folder and HTTPS endpoint, and `ethEndpointURL` set to a Hoodi execution node. All your DKG nodes must run the Hoodi version of SSV DKG (`v4.0.0-hoodi.0`), like the staker. See [Start DKG Node](/operators/operator-node/setup-sidecars/enabling-dkg/start-dkg-node/).
 
 When the validators of all the stakers you help attest in their new clusters, stop the extra nodes. Delete the temporary key, its password file and the temporary node's data folder.
 
@@ -97,14 +103,11 @@ When the validators of all the stakers you help attest in their new clusters, st
 
 Your Operator is now ready on the new contract. Stakers can select it when they register their validators again.
 
-## Can't migrate before Glamsterdam?
+## Still on the old contract?
 
-If you own **every** Operator in a cluster, you can keep that cluster on the old contract through the fork, and migrate after it:
+If you own **every** Operator in a cluster and you kept all its nodes on **`v3.0.0-unstable.0`**, that cluster is still on the old contract.
 
-- Keep all its nodes on **`v3.0.0-unstable.0`**. Don't update any of them to `v3.0.0-unstable.1`.
-- Watch the attestations of its validators on a beacon chain explorer through the fork.
-
-The old contract doesn't receive updates. You must migrate later: stop the old cluster first, then follow this page and [Hoodi Migration for Stakers](/stakers/hoodi-migration).
+The old contract doesn't receive updates, so you must migrate: stop the old cluster first, then follow this page and [Hoodi Migration for Stakers](/stakers/hoodi-migration).
 
 :::danger Slashing risk
 Never run the same validator in the old cluster and in a new cluster at the same time.

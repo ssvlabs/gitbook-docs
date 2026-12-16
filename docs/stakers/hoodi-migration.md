@@ -11,8 +11,12 @@ On December 8, 2026, the Hoodi SSV Network contract was upgraded without authori
 
 Your validators on the old contract stop when their Operators update their nodes. To keep them active, register them again on the new contract. This page gives the steps in the correct order. Each step links to the full instructions.
 
-:::danger Deadline: Glamsterdam
-The Glamsterdam fork activates on Hoodi on **December 15, 2026, at 19:12 UTC**. Complete these steps before the fork.
+:::warning Glamsterdam is active on Hoodi
+The Glamsterdam fork activated on Hoodi on **December 15, 2026, at 19:12:24 UTC**. From the fork, the Operators accept only key shares in the new format. Use the tool versions on this page. Key shares from earlier versions don't work on Hoodi.
+:::
+
+:::info Web App on Hoodi
+Hoodi isn't available in the Web App until the Web App supports the new key shares format. If a step on this page uses the Web App and you can't select Hoodi, try again later.
 :::
 
 :::info Do you also run Operators?
@@ -58,7 +62,8 @@ Don't continue until all your validators have stopped attesting.
 You need new key shares, because the Operator IDs and your nonce changed. Use your validator keystore and its password.
 
 - [ ] Split your keys with the new Operators. The Web App fills in your owner address and nonce for you. Follow [Split Keys](/stakers/validator-onboarding/split-keys). You can also use the [SSV Keys CLI](/stakers/tools/ssv-keys-cli) directly.
-- [ ] Make sure that you use the **new** Operator IDs, and nonce `0` for your first validator.
+- [ ] If you use the SSV Keys CLI, use [`v3.0.0-hoodi.0`](https://github.com/ssvlabs/ssv-keys/releases/tag/v3.0.0-hoodi.0) and add `--network=hoodi`. Don't use `v2.0.0`: it ignores `--network` and writes the old format without an error.
+- [ ] Make sure that you use the **new** Operator IDs and your current owner nonce. The nonce is `0` if you didn't register a validator on the new contract yet.
 
 If you created your validator with DKG, you don't have a keystore to split. Open **If you created validator keys through DKG** below, and follow it in place of this step.
 
@@ -75,7 +80,7 @@ Each DKG key share is bound to the Operator ID it was created for. Your Operator
 
 The two reshares below work when your old cluster and your new cluster each have 4 or 7 Operators. Two cases are shorter:
 - Your new cluster has the same Operators as your old cluster, and each Operator has the same ID number as before: run [`resign`](/stakers/tools/ssv-dkg-client/update-owner-nonce-in-key-shares) with the owner nonce that your registration will use. Every Operator must be online.
-- No Operator is in both clusters, **and** no ID number is in both sets: run one [reshare](/stakers/tools/ssv-dkg-client/change-operator-set-and-reshare-validator-key-shares) from the old IDs to the new IDs. You still need an old-ID DKG node from each old Operator, and one operators info file that you write yourself, as described below. Only in this case may one file hold old and new IDs. Your old and new clusters together must have at most 13 Operators, so a move from 7 to 7 Operators needs the two reshares. Set the owner nonce that your registration will use (`0` for your first registration on the new contract). Then continue with steps 3 to 5 below, with the files from this reshare.
+- No Operator is in both clusters, **and** no ID number is in both sets: run one [reshare](/stakers/tools/ssv-dkg-client/change-operator-set-and-reshare-validator-key-shares) from the old IDs to the new IDs. You still need an old-ID DKG node from each old Operator, and one operators info file that you write yourself, as described below. Only in this case may one file hold old and new IDs. Your old and new clusters together must have at most 13 Operators, so a move from 7 to 7 Operators needs the two reshares. Set the owner nonce that your registration will use (`0` if you didn't register a validator on the new contract yet). Then continue with steps 3 to 5 below, with the files from this reshare.
 
 In all other cases, run the two reshares. If an ID number belongs to an old Operator and to a different new Operator, one reshare can encrypt a key share for the wrong Operator, and the checks still pass.
 
@@ -83,14 +88,16 @@ One reshare can't hold more than 13 DKG nodes in total, old and new together. If
 
 You keep your validator key, so you don't need a new deposit.
 
-:::warning Deadline and version
-**Before the fork**, run each ceremony (`resign` or reshare) with SSV DKG **`v3.1.1`**. The initiator and every DKG node in a ceremony must run the same version: the old-ID nodes, the temporary nodes and the Operators' main nodes.
+:::warning Use the Hoodi version of SSV DKG
+Run each ceremony (`resign` or reshare) with SSV DKG [**`v4.0.0-hoodi.0`**](https://github.com/ssvlabs/ssv-dkg/releases/tag/v4.0.0-hoodi.0), on the initiator and on every DKG node: the old-ID nodes, the temporary nodes and the Operators' main nodes. In every ceremony:
 
-Key shares from `v3.1.1` work only if the block that includes your registration is before **December 15, 2026, 19:12:24 UTC**. Leave a margin. A registration that lands later uses up your nonce, but the Operators ignore it and the validator doesn't start, although the Web App and the explorer show it as registered.
+- **Image:** use `ssvlabs/ssv-dkg:v4.0.0-hoodi.0` in every command, also where the linked pages show `latest`. The `latest` image is still `v3.1.1`.
+- **Network:** set `network: "hoodi"` in every config file. The default is `mainnet`, and this version refuses it. Don't use `hoodi-stage`: it is a different deployment.
+- **Owner signature:** generate the message with the Hoodi version and sign it for each ceremony. Two reshares need two messages and two signatures. A message or a signature from `v3.1.1` isn't valid.
 
-**After the fork**, the Operators' main DKG nodes move to the Hoodi version of SSV DKG (`v4.0.0-hoodi.0`), so `v3.1.1` ceremonies with them fail. Run each ceremony with the Hoodi version on the initiator and on every node. The Hoodi version isn't released yet, and this path isn't tested yet: ask in [Discord](https://discord.gg/5vT22pRBrf) before you start.
+**Don't register key shares from `v3.1.1`.** Such a registration uses up your nonce, but the Operators ignore it and the validator doesn't start, although the explorer shows it as registered.
 
-If you finished your ceremonies with `v3.1.1` but didn't register before the fork, keep the `proofs.json` from your last ceremony and don't register. When the Hoodi version is out, run `resign` with it and the owner nonce that your registration will use, then register.
+If you finished your ceremonies with `v3.1.1` but didn't register before the fork, keep the `proofs.json` from your last ceremony. Run [`resign`](/stakers/tools/ssv-dkg-client/update-owner-nonce-in-key-shares) with the Hoodi version, the new Operator IDs and the owner nonce that your registration will use. Then register.
 :::
 
 #### What you need
@@ -100,7 +107,8 @@ If you finished your ceremonies with `v3.1.1` but didn't register before the for
 - [ ] **Four temporary DKG nodes**, from four different Operators of your new cluster. Use four, also for a cluster of 7: a reshare can't hold more than 13 nodes in total, so 7 old nodes and 7 temporary nodes fail. For each temporary node:
   - It uses a new, throwaway Operator key. Each Operator creates its own key, and nobody else may hold a copy. This key is never registered on-chain.
   - It uses a temporary Operator ID that the Operator chooses once and tells you. Make sure that all temporary IDs in your ceremony are different, and that none of them is an old or a new Operator ID of your cluster. If two Operators chose the same ID, ask one of them to change it.
-- [ ] Each extra node needs its own port, data folder and HTTPS endpoint, and `ethEndpointURL` set to a Hoodi execution node. It must be reachable by the initiator, like any [DKG node](/operators/operator-node/setup-sidecars/enabling-dkg/start-dkg-node/). The [Operator migration page](/operators/hoodi-migration) tells Operators what to set up.
+- [ ] Each extra node needs its own port, data folder and HTTPS endpoint. It must be reachable by the initiator, like any [DKG node](/operators/operator-node/setup-sidecars/enabling-dkg/start-dkg-node/). The [Operator migration page](/operators/hoodi-migration) tells Operators what to set up.
+- [ ] Every DKG node in a ceremony, also the main nodes, needs `ethEndpointURL` set to a Hoodi execution node. The node checks the chain ID of its execution node before each ceremony.
 - [ ] **Two** operators info files. See [Operators Data](/stakers/tools/ssv-dkg-client/operators-data#provide-the-data-as-json). Write these files yourself. The SSV API and the Explorer show only the new contract, where an old ID number can belong to a different Operator or to no Operator. The temporary IDs aren't there at all. Ask each Operator for:
   - its old ID and the endpoint of its old-ID node (the public key is its real Operator key)
   - its temporary ID, the temporary public key and the endpoint of its temporary node
@@ -130,13 +138,15 @@ Run each reshare with steps 1 to 5 of [Change Operator Set](/stakers/tools/ssv-d
 2. [ ] **Reshare from the temporary IDs to the new IDs**, with the second file and the `proofs.json` from step 1:
    - Before you start, run `ping` with the second file. Every Operator must answer with its new ID.
    - At least a threshold of temporary nodes and all new Operators must be online.
-   - Set the owner nonce that your registration will use on the new contract (`0` for your first registration there). If `proofs.json` has several validators, they get consecutive nonces in file order.
+   - Set the owner nonce that your registration will use on the new contract (`0` if you didn't register a validator there yet). If `proofs.json` has several validators, they get consecutive nonces in file order.
 3. [ ] **Check the result:** the `keyshares.json` from step 2 has your validator's public key, the new Operator IDs and the nonce from step 2. Check that each new ID's public key in your second file matches that Operator's key in the [Explorer](https://explorer.ssv.network/hoodi/overview). You can also check the ceremony folder:
 
    ```bash
    ssv-dkg verify --ceremonyDir <ceremony folder> --validators <number of validators> \
      --withdrawAddress <withdrawal address> --owner <owner address> --nonce <nonce from step 2>
    ```
+
+   Run it with the Hoodi version. The output must show keyshares version `v2.0.0`, network `hoodi` and SSV contract `0x80b1D93D1b27d0C2f6Bf11F8A29337537De575d2`.
 4. [ ] **Register:** check again that your old validators have no successful attestations for 2-3 epochs. The old key shares stay valid after a reshare. Then continue with [4. Register your validators and fund the cluster](#4-register-your-validators-and-fund-the-cluster), with the `keyshares.json` from step 2.
 5. [ ] **Clean up, after your validator attests in the new cluster:**
    - Ask each Operator to stop its temporary node and old-ID node, and to delete the temporary key, its password file and the node's data folder.
@@ -168,8 +178,8 @@ The new contract doesn't have your old settings.
 
 Your validators now run on the new contract.
 
-## Can't migrate before Glamsterdam?
+## Still on the old contract?
 
-If you own **every** Operator in a cluster, you can keep that cluster on the old contract through the fork, and migrate after it. See [Can't migrate before Glamsterdam?](/operators/hoodi-migration#cant-migrate-before-glamsterdam) in the Operator guide.
+If you own **every** Operator in a cluster and you kept that cluster on the old contract through the fork, see [Still on the old contract?](/operators/hoodi-migration#still-on-the-old-contract) in the Operator guide.
 
-If you don't own every Operator in your cluster, this option isn't available. Migrate your validators before the fork.
+In all other cases, follow the checklist above.
